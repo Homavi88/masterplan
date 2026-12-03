@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Presentation mockups · RU MNF Master Plan 2027+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1a2332;
+    --muted: #5a6b7a;
+    --paper: #eef3f6;
+    --panel: #ffffff;
+    --line: rgba(26, 35, 50, 0.12);
+    --a: #2a7a9b;
+    --b: #2f6b4f;
+    --c: #6b5a3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Manrope", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(42, 122, 155, 0.16), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(47, 107, 79, 0.12), transparent 55%),
+      linear-gradient(180deg, #f7fafc 0%, var(--paper) 100%);
+    padding: 48px 24px 64px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { margin-bottom: 36px; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .lead {
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.55;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 28px;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  a.card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    box-shadow: 0 10px 30px rgba(26, 35, 50, 0.04);
+  }
+  a.card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(26, 35, 50, 0.22);
+    box-shadow: 0 16px 36px rgba(26, 35, 50, 0.08);
+  }
+  .thumb {
+    aspect-ratio: 16 / 10;
+    background: #d9e3ea;
+    background-size: cover;
+    background-position: center top;
+    border-bottom: 1px solid var(--line);
+  }
+  .thumb.a { background-image: url("media/concept-a-steel-blueprint.png"); }
+  .thumb.b { background-image: url("media/concept-b-horizon-cascade.png"); }
+  .thumb.c { background-image: url("media/concept-c-cluster-atlas.png"); }
+  .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 999px;
+    color: #fff;
+  }
+  .tag.a { background: var(--a); }
+  .tag.b { background: var(--b); }
+  .tag.c { background: var(--c); }
+  h2 {
+    font-family: "Unbounded", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    flex: 1;
+  }
+  .cta {
+    margin-top: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .cta.a { color: var(--a); }
+  .cta.b { color: var(--b); }
+  .cta.c { color: var(--c); }
+  footer {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+  footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">RU MNF Master Plan 2027+</div>
+      <h1>Три HTML-концепта презентации</h1>
+      <p class="lead">Выберите макет. Все файлы self-contained — открываются прямо в браузере. Навигация по слайдам: ← → (также ↑ ↓ / Space).</p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="concept-a-steel-blueprint.html">
+        <div class="thumb a" role="img" aria-label="Превью Concept A"></div>
+        <div class="body">
+          <span class="tag a">Concept A</span>
+          <h2>Стальной чертёж</h2>
+          <p>Industrial blueprint: сетка, стальной cyan, иерархия owner → action → KPI.</p>
+          <span class="cta a">Открыть A →</span>
+        </div>
+      </a>
+
+      <a class="card" href="concept-b-horizon-cascade.html">
+        <div class="thumb b" role="img" aria-label="Превью Concept B"></div>
+        <div class="body">
+          <span class="tag b">Concept B</span>
+          <h2>Каскад горизонтов</h2>
+          <p>Сюжет по оси 2026→2029. Лучше всего объясняет два листа Excel.</p>
+          <span class="cta b">Открыть B →</span>
+        </div>
+      </a>
+
+      <a class="card" href="concept-c-cluster-atlas.html">
+        <div class="thumb c" role="img" aria-label="Превью Concept C"></div>
+        <div class="body">
+          <span class="tag c">Concept C</span>
+          <h2>Атлас кластеров</h2>
+          <p>Карта 8 KPI-кластеров и density meters для steering review.</p>
+          <span class="cta c">Открыть C →</span>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      Сравнение концептов: <a href="../presentation-mockups.md">presentation-mockups.md</a>
+    </footer>
+  </div>
+</body>
+</html>
