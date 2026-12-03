@@ -17,7 +17,9 @@
     --a: #19c37d;
     --b: #3d8fb5;
     --c: #0f6e6a;
-    --amber: #c9851a;
+    --d: #e09a45;
+    --e: #2ec4b6;
+    --void: #071018;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -25,18 +27,18 @@
     font-family: "Outfit", sans-serif;
     color: var(--ink);
     background:
-      radial-gradient(1000px 520px at 8% -5%, rgba(25, 195, 125, 0.16), transparent 55%),
-      radial-gradient(900px 480px at 100% 0%, rgba(61, 143, 181, 0.16), transparent 50%),
+      radial-gradient(1000px 520px at 8% -5%, rgba(46, 196, 182, 0.14), transparent 55%),
+      radial-gradient(900px 480px at 100% 0%, rgba(224, 154, 69, 0.14), transparent 50%),
       linear-gradient(180deg, #f7fcfb 0%, var(--paper) 100%);
     padding: 48px 24px 64px;
   }
-  .wrap { max-width: 1080px; margin: 0 auto; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
   .eyebrow {
     font-family: "Chakra Petch", sans-serif;
     font-size: 12px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--c);
+    color: var(--e);
     margin-bottom: 10px;
   }
   h1 {
@@ -47,16 +49,29 @@
     margin-bottom: 10px;
   }
   .lead {
-    max-width: 54ch;
+    max-width: 58ch;
     color: var(--muted);
     font-size: 1.02rem;
     line-height: 1.55;
   }
+  .section-label {
+    margin: 32px 0 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .featured {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 860px) { .featured { grid-template-columns: 1fr; } }
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
-    margin-top: 28px;
   }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
   a.card {
@@ -76,6 +91,10 @@
     border-color: rgba(18, 37, 43, 0.22);
     box-shadow: 0 18px 40px rgba(18, 37, 43, 0.08);
   }
+  a.card.feature {
+    border-color: rgba(224, 154, 69, 0.35);
+    box-shadow: 0 16px 40px rgba(7, 16, 24, 0.08);
+  }
   .thumb {
     aspect-ratio: 16 / 10;
     border-bottom: 1px solid var(--line);
@@ -85,6 +104,34 @@
   .thumb.a { background: #dfe9e3 url("media/concept-a-volt-line.png") center top / cover no-repeat; }
   .thumb.b { background: #dceaf0 url("media/concept-b-aero-glass.png") center top / cover no-repeat; }
   .thumb.c { background: #e3efed url("media/concept-c-chrono-grid.png") center top / cover no-repeat; }
+  .thumb.d {
+    background:
+      radial-gradient(circle at 30% 40%, rgba(46,196,182,.45), transparent 40%),
+      radial-gradient(circle at 70% 30%, rgba(224,154,69,.4), transparent 35%),
+      linear-gradient(160deg, #04070d, #0a1520);
+  }
+  .thumb.d::after {
+    content: "Галактический атлас";
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.85rem; color: #e8f0f4; letter-spacing: 0.04em;
+  }
+  .thumb.d.has-shot { background: #071018 url("media/concept-d-galaxy-atlas.png") center top / cover no-repeat; }
+  .thumb.d.has-shot::after { display: none; }
+  .thumb.e {
+    background:
+      radial-gradient(circle at 60% 40%, rgba(240,180,41,.35), transparent 40%),
+      radial-gradient(circle at 25% 60%, rgba(110,193,255,.35), transparent 40%),
+      linear-gradient(180deg, #061016, #0a1a22);
+  }
+  .thumb.e::after {
+    content: "Спиральный горизонт";
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.85rem; color: #eef6f8; letter-spacing: 0.04em;
+  }
+  .thumb.e.has-shot { background: #061016 url("media/concept-e-spiral-horizon.png") center top / cover no-repeat; }
+  .thumb.e.has-shot::after { display: none; }
   .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .tag {
     display: inline-block;
@@ -100,6 +147,8 @@
   .tag.a { background: var(--a); color: #0e1a14; }
   .tag.b { background: var(--b); }
   .tag.c { background: var(--c); }
+  .tag.d { background: var(--d); color: #1a1208; }
+  .tag.e { background: var(--e); color: #04201c; }
   h2 {
     font-family: "Chakra Petch", sans-serif;
     font-size: 1.08rem;
@@ -120,6 +169,8 @@
   .cta.a { color: #0f8f5c; }
   .cta.b { color: var(--b); }
   .cta.c { color: var(--c); }
+  .cta.d { color: #b87420; }
+  .cta.e { color: #1a9b8e; }
   footer {
     margin-top: 28px;
     color: var(--muted);
@@ -133,10 +184,34 @@
   <div class="wrap">
     <header>
       <div class="eyebrow">Фабрика будущего · лист Excel 26–27</div>
-      <h1>Три HTML-концепта презентации</h1>
-      <p class="lead">Реальные разделы, пункты, владельцы и timeline с листа «RU MNF Masterplan 26-27». Навигация: ← → (также ↑ ↓ / Space).</p>
+      <h1>Новое направление: космос плана</h1>
+      <p class="lead">Раздел = галактика, пункт = планета, owners и timeline — орбиты и траектории. Ниже — D/E (новый запрос) и прежние A/B/C. Навигация: ← →.</p>
     </header>
 
+    <div class="section-label">Главные · планеты и галактики</div>
+    <div class="featured">
+      <a class="card feature" href="concept-d-galaxy-atlas.html">
+        <div class="thumb d" id="thumb-d" role="img" aria-label="Превью Concept D"></div>
+        <div class="body">
+          <span class="tag d">Concept D · NEW</span>
+          <h2>Галактический атлас</h2>
+          <p>7 галактик-разделов, 85 планет-пунктов на орбитах 2026→2028. Цвет = owner, размер = Cascade/MoF. Unbounded + Figtree, deep space без purple-slop.</p>
+          <span class="cta d">Открыть D →</span>
+        </div>
+      </a>
+
+      <a class="card feature" href="concept-e-spiral-horizon.html">
+        <div class="thumb e" id="thumb-e" role="img" aria-label="Превью Concept E"></div>
+        <div class="body">
+          <span class="tag e">Concept E · NEW</span>
+          <h2>Спиральный горизонт</h2>
+          <p>Год как рукав спирали: пункты вспыхивают вдоль 2026→2028. Syne + Instrument Sans, aurora/copper.</p>
+          <span class="cta e">Открыть E →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label">Ранее · Фабрика будущего A/B/C</div>
     <div class="grid">
       <a class="card" href="concept-a-volt-line.html">
         <div class="thumb a" role="img" aria-label="Превью Concept A"></div>
@@ -173,5 +248,14 @@
       Сравнение концептов: <a href="../presentation-mockups.md">presentation-mockups.md</a> · источник: лист 26–27 в <code>RU MNF Master Plan 2027+.xlsx</code>
     </footer>
   </div>
+  <script>
+    // Promote thumbs to screenshots when files exist (local/repo)
+    ["d","e"].forEach((k) => {
+      const img = new Image();
+      const file = k === "d" ? "media/concept-d-galaxy-atlas.png" : "media/concept-e-spiral-horizon.png";
+      img.onload = () => document.getElementById("thumb-" + k)?.classList.add("has-shot");
+      img.src = file;
+    });
+  </script>
 </body>
 </html>
