@@ -22,6 +22,8 @@
     --f: #4ecdc4;
     --g: #ff6b3d;
     --h: #ff7e67;
+    --i: #f0b35a;
+    --j: #5eead4;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -137,6 +139,30 @@
   .thumb.g.has-shot { background: #07050a url("media/concept-g-starlane.png") center top / cover no-repeat; }
   .thumb.h.has-shot { background: #06141a url("media/concept-h-nebula-swarm.png") center top / cover no-repeat; }
   .thumb.f.has-shot::after, .thumb.g.has-shot::after, .thumb.h.has-shot::after { display: none; }
+
+  .thumb.i {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(240,179,90,.45), transparent 40%),
+      radial-gradient(circle at 30% 40%, rgba(46,196,182,.3), transparent 45%),
+      linear-gradient(160deg, #03060c, #071018);
+  }
+  .thumb.j {
+    background:
+      radial-gradient(circle at 50% 45%, rgba(94,234,212,.4), transparent 42%),
+      radial-gradient(circle at 70% 30%, rgba(251,191,36,.25), transparent 40%),
+      linear-gradient(180deg, #040912, #07111c);
+  }
+  .thumb.i::after, .thumb.j::after {
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.85rem; color: #e8f0f4; letter-spacing: 0.04em;
+  }
+  .thumb.i::after { content: "Планетарий"; }
+  .thumb.j::after { content: "Живая галактика"; }
+  .thumb.i.has-shot { background: #03060c url("media/concept-i-planetarium.png") center top / cover no-repeat; }
+  .thumb.j.has-shot { background: #040912 url("media/concept-j-living-galaxy.png") center top / cover no-repeat; }
+  .thumb.i.has-shot::after, .thumb.j.has-shot::after { display: none; }
+
   .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .tag {
     display: inline-block;
@@ -157,6 +183,8 @@
   .tag.f { background: var(--f); color: #04201c; }
   .tag.g { background: var(--g); }
   .tag.h { background: var(--h); color: #2a0e0a; }
+  .tag.i { background: var(--i); color: #1a1208; }
+  .tag.j { background: var(--j); color: #04201c; }
   h2 {
     font-family: "Chakra Petch", sans-serif;
     font-size: 1.08rem;
@@ -182,6 +210,8 @@
   .cta.f { color: #1a9b8e; }
   .cta.g { color: #d4552a; }
   .cta.h { color: #d45a48; }
+  .cta.i { color: #b87420; }
+  .cta.j { color: #1a9b8e; }
   footer {
     margin-top: 28px;
     color: var(--muted);
@@ -195,8 +225,8 @@
   <div class="wrap">
     <header>
       <div class="eyebrow">Фабрика будущего · лист Excel 26–27</div>
-      <h1>Космос плана: D выбран · новые варианты F/G/H</h1>
-      <p class="lead">Раздел = галактика, пункт = планета. <strong>D (Галактический атлас)</strong> — зафиксированный фаворит. Ниже — три новых космических варианта + E и прежние A/B/C. Навигация в макетах: ← →.</p>
+      <h1>Интерактив: планета = раздел</h1>
+      <p class="lead"><strong>D</strong> остаётся фаворитом. Новое направление: обзор галактики, где <strong>планеты = разделы</strong>; клик — вход в раздел (пункты как луны / панель). I и J ниже. Навигация: клик · Esc · ← →.</p>
     </header>
 
     <div class="section-label">Фаворит · locked</div>
@@ -208,6 +238,28 @@
           <h2>Галактический атлас</h2>
           <p>Орбиты 2026→2028, цвет = owner, размер = Cascade/MoF. Unbounded + Figtree. Основной макет для публикации.</p>
           <span class="cta d">Открыть D →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label">Интерактив · планета = раздел</div>
+    <div class="grid">
+      <a class="card feature" href="concept-i-planetarium.html">
+        <div class="thumb i" id="thumb-i" role="img" aria-label="Превью Concept I"></div>
+        <div class="body">
+          <span class="tag i">Concept I · NEW</span>
+          <h2>Планетарий</h2>
+          <p>7 планет-разделов на живых орбитах. Клик — вход: пункты становятся лунами + список owners/timeline.</p>
+          <span class="cta i">Открыть I →</span>
+        </div>
+      </a>
+      <a class="card feature" href="concept-j-living-galaxy.html">
+        <div class="thumb j" id="thumb-j" role="img" aria-label="Превью Concept J"></div>
+        <div class="body">
+          <span class="tag j">Concept J · NEW</span>
+          <h2>Живая галактика</h2>
+          <p>Canvas-эллипсы с плавной анимацией. Клик по планете-разделу — камера + панель пунктов; луны на фокусе.</p>
+          <span class="cta j">Открыть J →</span>
         </div>
       </a>
     </div>
