@@ -80,10 +80,10 @@ h1 em{font-style:italic;color:var(--amber)}
 <div class="ui" id="ui">
   <header class="top">
     <div><div class="brand">Фабрика будущего · Concept O</div><h1>Мягкая <em>орбита</em></h1></div>
-    <p class="lede">Спираль + планеты=разделы. След — тонкая пыль по орбите (не неоновый шлейф) → полётный план Excel.</p>
+    <p class="lede">Спираль + планеты=разделы. След как в кино/ISS: длинная рассеянная пыль с затуханием → полётный план Excel.</p>
   </header>
   <div></div>
-  <footer class="foot"><span class="pill" id="mode">спираль · пылевой wake · 7 разделов</span><span>Клик · Esc · ← →</span></footer>
+  <footer class="foot"><span class="pill" id="mode">спираль · cinematic dust · 7 разделов</span><span>Клик · Esc · ← →</span></footer>
 </div>
 <section class="flight" id="flight" aria-hidden="true">
   <header class="fhead">
@@ -131,25 +131,61 @@ const N=DATA.sections.length;
 const planets=DATA.sections.map((sec,i)=>({
   si:i,sec,color:HUE[i%HUE.length],t:1.15+i*.88,size:17+Math.min(20,sec.n*.5),glow:0,
   spin:Math.random()*6,spinSpeed:.25+i*.04,
-  dust:Array.from({length:14},()=>({u:.04+Math.random()*.22, off:(Math.random()-.5)*10, r:.6+Math.random()*1.4, a:.08+Math.random()*.16}))
+  // long cinematic dust field — seeded scatter along wake
+  dust:Array.from({length:48},()=>({
+    u:.02+Math.random()*.55,
+    off:(Math.random()-.5)*(8+Math.random()*18),
+    r:1.2+Math.random()*4.5,
+    a:.012+Math.random()*.045,
+    grain:Math.random()<.55
+  }))
 }));
 let focus=-1,hover=-1,mouse={x:0,y:0},rot=0,par={x:0,y:0,tx:0,ty:0},mode="galaxy";
 const ui=document.getElementById("ui"), flight=document.getElementById("flight");
 function spiralXY(t){const cx=W*.5,cy=H*.52;const r=30+t*39;const a=t*1.12+rot;return{x:cx+Math.cos(a)*r*1.16,y:cy+Math.sin(a)*r*.7}}
 function drawDustWake(p,pos,sz){
-  // realistic orbital dust: samples behind planet along spiral, soft & low-alpha — not neon comet
-  const back=spiralXY(p.t-0.18);
-  const mid=spiralXY(p.t-0.09);
-  ctx.beginPath(); ctx.moveTo(pos.x,pos.y); ctx.quadraticCurveTo(mid.x,mid.y,back.x,back.y);
-  ctx.strokeStyle="rgba(210,220,230,.07)"; ctx.lineWidth=Math.max(2,sz*.35); ctx.lineCap="round"; ctx.stroke();
-  ctx.strokeStyle="rgba(180,195,210,.04)"; ctx.lineWidth=Math.max(4,sz*.7); ctx.stroke();
+  // ISS/Hubble-style: long soft diffuse fading wake + scatter — NOT neon UI comet
+  const vis=mode==="galaxy"?1:.22;
+  // soft volumetric ribbon of overlapping glows along spiral behind planet
+  for(let k=1;k<=18;k++){
+    const u=k/18;
+    const q=spiralXY(p.t-u*.58);
+    const fade=(1-u)*(1-u);
+    const blobR=sz*(.55+u*1.8);
+    const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,blobR);
+    g.addColorStop(0,`rgba(210,220,232,${.055*fade*vis})`);
+    g.addColorStop(.45,`rgba(170,185,205,${.028*fade*vis})`);
+    g.addColorStop(1,"transparent");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(q.x,q.y,blobR,0,Math.PI*2); ctx.fill();
+  }
+  // faint core haze near planet (atmospheric forward-scatter look)
+  {
+    const g0=ctx.createRadialGradient(pos.x,pos.y,sz*.2,pos.x,pos.y,sz*2.2);
+    g0.addColorStop(0,`rgba(230,236,245,${.04*vis})`);
+    g0.addColorStop(1,"transparent");
+    ctx.fillStyle=g0; ctx.beginPath(); ctx.arc(pos.x,pos.y,sz*2.2,0,Math.PI*2); ctx.fill();
+  }
+  // scattered dust motes / micro-grains along wake
   p.dust.forEach(d=>{
     const q=spiralXY(p.t-d.u);
-    const nx=-(q.y-pos.y), ny=q.x-pos.x; const nl=Math.hypot(nx,ny)||1;
-    const x=q.x+(nx/nl)*d.off*.35, y=q.y+(ny/nl)*d.off*.28;
-    ctx.globalAlpha=d.a*(mode==="galaxy"?1:.25);
-    ctx.fillStyle="rgba(225,232,240,.9)";
-    ctx.beginPath(); ctx.arc(x,y,d.r,0,Math.PI*2); ctx.fill();
+    const nxt=spiralXY(p.t-d.u-.02);
+    const nx=-(nxt.y-q.y), ny=nxt.x-q.x; const nl=Math.hypot(nx,ny)||1;
+    const spread=1+d.u*1.6;
+    const x=q.x+(nx/nl)*d.off*spread*.22;
+    const y=q.y+(ny/nl)*d.off*spread*.18;
+    const fade=Math.max(0,1-d.u/0.58);
+    const a=d.a*fade*fade*vis;
+    if(d.grain){
+      ctx.globalAlpha=a*1.6;
+      ctx.fillStyle="rgba(235,240,248,.85)";
+      ctx.beginPath(); ctx.arc(x,y,.35+d.r*.12,0,Math.PI*2); ctx.fill();
+    } else {
+      const rg=ctx.createRadialGradient(x,y,0,x,y,d.r);
+      rg.addColorStop(0,`rgba(200,212,228,${a})`);
+      rg.addColorStop(1,"transparent");
+      ctx.globalAlpha=1;
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,d.r,0,Math.PI*2); ctx.fill();
+    }
   });
   ctx.globalAlpha=1;
 }
@@ -185,7 +221,7 @@ function enter(si){
   if(!scrollBound){syncScroll();scrollBound=true}
   document.getElementById("gscroll").scrollTop=0;
 }
-function exit(){focus=-1;mode="galaxy";ui.classList.remove("dim");flight.classList.remove("open");flight.setAttribute("aria-hidden","true");document.getElementById("mode").textContent="спираль · пылевой wake · 7 разделов"}
+function exit(){focus=-1;mode="galaxy";ui.classList.remove("dim");flight.classList.remove("open");flight.setAttribute("aria-hidden","true");document.getElementById("mode").textContent="спираль · cinematic dust · 7 разделов"}
 document.getElementById("back").onclick=exit;
 addEventListener("keydown",e=>{
   if(e.key==="Escape"){e.preventDefault();exit()}

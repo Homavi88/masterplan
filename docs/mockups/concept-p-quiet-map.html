@@ -86,10 +86,10 @@ h1 em{font-style:italic;color:var(--amber)}
 <div class="ui" id="ui">
   <header class="top">
     <div><div class="brand">Фабрика будущего · Concept P</div><h1>Тихая <em>карта</em></h1></div>
-    <p class="lede">Как N: галактика на фоне + dock. След планет — тонкая орбитальная пыль, без неонового кометного шлейфа.</p>
+    <p class="lede">Как N: галактика на фоне + dock. След планет — cinematic dust (длинный мягкий fade), не неоновый шлейф.</p>
   </header>
   <div></div>
-  <footer class="foot"><span class="pill" id="mode">карта · пылевой wake · фильтры</span><span>Клик · Esc · ← →</span></footer>
+  <footer class="foot"><span class="pill" id="mode">карта · cinematic dust · фильтры</span><span>Клик · Esc · ← →</span></footer>
 </div>
 <div class="mini" id="mini">галактика · фон</div>
 <aside class="dock" id="dock" aria-hidden="true">
@@ -141,24 +141,58 @@ const N=DATA.sections.length;
 const planets=DATA.sections.map((sec,i)=>({
   si:i,sec,color:HUE[i%HUE.length],t:1.15+i*.88,size:17+Math.min(19,sec.n*.48),glow:0,
   spin:Math.random()*6,spinSpeed:.22+i*.04,
-  dust:Array.from({length:12},()=>({u:.05+Math.random()*.2, off:(Math.random()-.5)*9, r:.55+Math.random()*1.3, a:.07+Math.random()*.14}))
+  dust:Array.from({length:44},()=>({
+    u:.02+Math.random()*.52,
+    off:(Math.random()-.5)*(8+Math.random()*16),
+    r:1.1+Math.random()*4.2,
+    a:.011+Math.random()*.04,
+    grain:Math.random()<.55
+  }))
 }));
 let focus=-1,hover=-1,mouse={x:0,y:0},rot=0,par={x:0,y:0,tx:0,ty:0},mode="galaxy";
 let filterSt="all", filterOwn="all";
 const ui=document.getElementById("ui"), dock=document.getElementById("dock"), mini=document.getElementById("mini");
 function spiralXY(t){const cx=W*(mode==="flight"?.3:.5),cy=H*.52;const r=28+t*37;const a=t*1.12+rot;return{x:cx+Math.cos(a)*r*1.14,y:cy+Math.sin(a)*r*.7}}
 function drawDustWake(p,pos,sz){
-  const back=spiralXY(p.t-0.16); const mid=spiralXY(p.t-0.08);
-  ctx.beginPath(); ctx.moveTo(pos.x,pos.y); ctx.quadraticCurveTo(mid.x,mid.y,back.x,back.y);
-  ctx.strokeStyle="rgba(210,220,230,.065)"; ctx.lineWidth=Math.max(2,sz*.32); ctx.lineCap="round"; ctx.stroke();
-  ctx.strokeStyle="rgba(180,195,210,.035)"; ctx.lineWidth=Math.max(4,sz*.65); ctx.stroke();
+  // ISS/Hubble cinematic dust: long diffuse fade + scatter — not neon comet
+  const vis=mode==="galaxy"?1:.2;
+  for(let k=1;k<=16;k++){
+    const u=k/16;
+    const q=spiralXY(p.t-u*.55);
+    const fade=(1-u)*(1-u);
+    const blobR=sz*(.5+u*1.75);
+    const g=ctx.createRadialGradient(q.x,q.y,0,q.x,q.y,blobR);
+    g.addColorStop(0,`rgba(210,220,232,${.05*fade*vis})`);
+    g.addColorStop(.45,`rgba(170,185,205,${.025*fade*vis})`);
+    g.addColorStop(1,"transparent");
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(q.x,q.y,blobR,0,Math.PI*2); ctx.fill();
+  }
+  {
+    const g0=ctx.createRadialGradient(pos.x,pos.y,sz*.2,pos.x,pos.y,sz*2);
+    g0.addColorStop(0,`rgba(230,236,245,${.035*vis})`);
+    g0.addColorStop(1,"transparent");
+    ctx.fillStyle=g0; ctx.beginPath(); ctx.arc(pos.x,pos.y,sz*2,0,Math.PI*2); ctx.fill();
+  }
   p.dust.forEach(d=>{
     const q=spiralXY(p.t-d.u);
-    const nx=-(q.y-pos.y), ny=q.x-pos.x; const nl=Math.hypot(nx,ny)||1;
-    const x=q.x+(nx/nl)*d.off*.35, y=q.y+(ny/nl)*d.off*.28;
-    ctx.globalAlpha=d.a*(mode==="galaxy"?1:.2);
-    ctx.fillStyle="rgba(225,232,240,.85)";
-    ctx.beginPath(); ctx.arc(x,y,d.r,0,Math.PI*2); ctx.fill();
+    const nxt=spiralXY(p.t-d.u-.02);
+    const nx=-(nxt.y-q.y), ny=nxt.x-q.x; const nl=Math.hypot(nx,ny)||1;
+    const spread=1+d.u*1.5;
+    const x=q.x+(nx/nl)*d.off*spread*.22;
+    const y=q.y+(ny/nl)*d.off*spread*.18;
+    const fade=Math.max(0,1-d.u/0.55);
+    const a=d.a*fade*fade*vis;
+    if(d.grain){
+      ctx.globalAlpha=a*1.55;
+      ctx.fillStyle="rgba(235,240,248,.8)";
+      ctx.beginPath(); ctx.arc(x,y,.35+d.r*.12,0,Math.PI*2); ctx.fill();
+    } else {
+      const rg=ctx.createRadialGradient(x,y,0,x,y,d.r);
+      rg.addColorStop(0,`rgba(200,212,228,${a})`);
+      rg.addColorStop(1,"transparent");
+      ctx.globalAlpha=1;
+      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(x,y,d.r,0,Math.PI*2); ctx.fill();
+    }
   });
   ctx.globalAlpha=1;
 }
@@ -202,7 +236,7 @@ function enter(si){
   if(!scrollBound){syncScroll();scrollBound=true}
   document.getElementById("gscroll").scrollTop=0;
 }
-function exit(){focus=-1;mode="galaxy";ui.classList.remove("hide");cv.classList.remove("dim");dock.classList.remove("open");dock.setAttribute("aria-hidden","true");mini.classList.remove("on");document.getElementById("mode").textContent="карта · пылевой wake · фильтры"}
+function exit(){focus=-1;mode="galaxy";ui.classList.remove("hide");cv.classList.remove("dim");dock.classList.remove("open");dock.setAttribute("aria-hidden","true");mini.classList.remove("on");document.getElementById("mode").textContent="карта · cinematic dust · фильтры"}
 document.getElementById("back").onclick=exit;
 addEventListener("keydown",e=>{
   if(e.key==="Escape"){e.preventDefault();exit()}

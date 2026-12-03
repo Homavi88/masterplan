@@ -29,7 +29,7 @@ Self-contained HTML-концепты для презентации по лист
 
 **Файл:** [mockups/concept-o-soft-orbit.html](mockups/concept-o-soft-orbit.html)
 
-**Идея:** Fraunces + Outfit. Спираль + планеты=разделы с **тонким пылевым orbital wake** (не неоновый кометный шлейф). Клик → полный flight plan (пункты · Gantt · KPI) по Excel 26–27.
+**Идея:** Fraunces + Outfit. Спираль + планеты=разделы; след как в кино/ISS — **длинная рассеянная пыль с затуханием** (не неоновый UI-comet). Клик → полный flight plan по Excel 26–27.
 
 **Управление:** клик · Esc · ← →.
 
@@ -37,7 +37,7 @@ Self-contained HTML-концепты для презентации по лист
 
 **Файл:** [mockups/concept-p-quiet-map.html](mockups/concept-p-quiet-map.html)
 
-**Идея:** Literata + DM Sans. Как N (галактика на фоне + dock + фильтры); планеты с тонкой орбитальной пылью вместо неонового шлейфа.
+**Идея:** Literata + DM Sans. Как N (галактика на фоне + dock + фильтры); cinematic dust wake за планетами.
 
 **Управление:** клик · Esc · ← → · фильтры.
 
@@ -160,7 +160,7 @@ Self-contained HTML-концепты для презентации по лист
 **D** — зафиксированный фаворит-атлас.  
 **L** — планеты на спирали + flight-plan Gantt.  
 **M / N** — уточнения L (dive+вехи / dock+фильтры).  
-**O / P** — то же с реалистичным пылевым wake (не неон).  
+**O / P** — cinematic/ISS dust wakes (длинный soft fade).  
 **I / J / K** — интерактив «планета = раздел».  
 F / G / H / E — запасные космические. A/B/C — некосмический тон.
 
