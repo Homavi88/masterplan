@@ -16,22 +16,44 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%; overflow:hidden}
 body{font-family:var(--font-b);color:var(--ink);background:var(--void)}
-.cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;
+.cosmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
   background:
-    radial-gradient(900px 560px at 50% 45%,rgba(46,196,182,.1),transparent 55%),
-    radial-gradient(700px 500px at 80% 20%,rgba(240,179,90,.08),transparent 50%),
+    radial-gradient(1100px 700px at 50% 48%,rgba(46,196,182,.12),transparent 58%),
+    radial-gradient(800px 560px at 78% 18%,rgba(240,179,90,.1),transparent 52%),
+    radial-gradient(700px 500px at 12% 78%,rgba(126,200,227,.08),transparent 50%),
     linear-gradient(165deg,#02050a,#071018 55%,#04080f)}
-.stars{position:absolute;inset:-5%;opacity:.55;
-  background-image:radial-gradient(1.2px 1.2px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 40% 70%,#fff9,transparent),radial-gradient(1.4px 1.4px at 78% 30%,#7ec8e3aa,transparent),radial-gradient(1px 1px at 88% 78%,#f0b35aaa,transparent),radial-gradient(1px 1px at 22% 55%,#fff8,transparent);
-  background-size:480px 480px; animation:drift 90s linear infinite}
-@keyframes drift{to{transform:translate(-6%,4%)}}
+.nebula{position:absolute;border-radius:50%;filter:blur(42px);opacity:.7;animation:neb 16s ease-in-out infinite alternate}
+.nebula.a{width:52vw;height:38vw;left:-10%;top:2%;background:rgba(46,196,182,.55)}
+.nebula.b{width:44vw;height:34vw;right:-8%;top:8%;background:rgba(240,179,90,.42);animation-delay:-5s}
+.nebula.c{width:56vw;height:32vw;left:18%;bottom:-12%;background:rgba(126,200,227,.38);animation-delay:-9s}
+.nebula.d{width:32vw;height:26vw;right:14%;bottom:14%;background:rgba(242,160,123,.32);animation-delay:-3s}
+@keyframes neb{from{transform:translate(0,0) scale(1);opacity:.55}to{transform:translate(22px,-18px) scale(1.08);opacity:.78}}
+.dust,.dust2{position:absolute;inset:-8%;opacity:.5;animation:drift 110s linear infinite;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 18% 44%,#fff9,transparent),
+    radial-gradient(1px 1px at 28% 72%,#7ec8e3aa,transparent),radial-gradient(1.4px 1.4px at 38% 22%,#fff,transparent),
+    radial-gradient(1px 1px at 48% 58%,#f0b35aaa,transparent),radial-gradient(1px 1px at 58% 88%,#fff8,transparent),
+    radial-gradient(1.2px 1.2px at 68% 16%,#fff,transparent),radial-gradient(1px 1px at 78% 48%,#2ec4b6aa,transparent),
+    radial-gradient(1px 1px at 88% 76%,#fff9,transparent),radial-gradient(1.3px 1.3px at 94% 30%,#fff,transparent),
+    radial-gradient(1px 1px at 12% 90%,#fff7,transparent),radial-gradient(1px 1px at 42% 8%,#ff6b4a88,transparent);
+  background-size:520px 520px}
+.dust2{opacity:.22;animation-duration:160s;animation-direction:reverse;background-size:680px 680px}
+@keyframes drift{to{transform:translate(-7%,4%)}}
+.cluster{position:absolute;width:120px;height:90px;opacity:.55}
+.cluster i{position:absolute;width:2px;height:2px;border-radius:50%;background:#eef4f8;box-shadow:0 0 6px #fff}
+.constellation{position:absolute;inset:0;opacity:.28}
+.constellation svg{width:100%;height:100%}
+.belt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
+  border:1px dotted rgba(240,179,90,.18);pointer-events:none;animation:spinBelt 120s linear infinite}
+@keyframes spinBelt{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.belt .rock{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(232,200,140,.7);left:50%;top:0;transform:translate(-50%,-50%);box-shadow:0 0 4px rgba(240,179,90,.5)}
 
 .stage{position:relative;z-index:2;height:100dvh; display:grid; grid-template-rows:auto 1fr auto}
 .top{padding:1.1rem clamp(1rem,4vw,2.5rem) .4rem; display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; pointer-events:none}
 .brand{font-family:var(--font-d);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#2ec4b6;font-weight:600}
 h1{font-family:var(--font-d);font-weight:800;font-size:clamp(1.35rem,3.2vw,2.1rem);letter-spacing:-.02em;line-height:1.15;margin-top:.25rem}
 h1 em{font-style:normal;color:var(--core)}
-.hint{color:var(--muted);font-size:.85rem;text-align:right;max-width:28ch;line-height:1.4; margin-top:.35rem}
+.hint{color:var(--muted);font-size:.85rem;text-align:right;max-width:30ch;line-height:1.4; margin-top:.35rem}
 .hint kbd{font-family:var(--font-d);font-size:.72rem;color:#7ec8e3}
 
 .viewport{position:relative; min-height:0}
@@ -78,7 +100,6 @@ h1 em{font-style:normal;color:var(--core)}
   text-shadow:0 1px 0 rgba(255,255,255,.25);
 }
 
-/* Section detail overlay */
 .detail{
   position:absolute; inset:0; z-index:20;
   display:grid; grid-template-rows:auto 1fr;
@@ -126,20 +147,42 @@ h1 em{font-style:normal;color:var(--core)}
 .tm{font-size:.65rem;color:var(--muted);text-align:right;max-width:7rem}
 .flag{font-size:.55rem;font-weight:700;padding:.05rem .25rem;border-radius:3px;background:rgba(46,196,182,.2);color:#2ec4b6;margin-left:.2rem}
 .flag.m{background:rgba(240,179,90,.2);color:var(--core)}
-
 .chrome{padding:.7rem clamp(1rem,4vw,2.5rem) .9rem; display:flex; justify-content:space-between; gap:1rem; color:var(--muted); font-size:.78rem}
 .chrome .pill{border:1px solid rgba(126,200,227,.25);border-radius:999px;padding:.25rem .65rem}
 </style>
 </head>
 <body>
-<div class="cosmos" aria-hidden="true"><div class="stars"></div></div>
+<div class="cosmos" aria-hidden="true">
+  <div class="nebula a"></div><div class="nebula b"></div><div class="nebula c"></div><div class="nebula d"></div>
+  <div class="dust"></div><div class="dust2"></div>
+  <div class="constellation">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g stroke="rgba(126,200,227,.45)" stroke-width="1" fill="none">
+        <path d="M120 140 L210 110 L280 180 L200 230 Z"/>
+        <path d="M1180 160 L1280 130 L1340 210 L1240 250"/>
+        <path d="M180 720 L260 680 L340 740 L250 780 Z"/>
+        <path d="M1100 680 L1200 650 L1280 720"/>
+      </g>
+      <g fill="#eef4f8">
+        <circle cx="120" cy="140" r="2"/><circle cx="210" cy="110" r="1.5"/><circle cx="280" cy="180" r="2"/>
+        <circle cx="200" cy="230" r="1.5"/><circle cx="1180" cy="160" r="2"/><circle cx="1280" cy="130" r="1.5"/>
+        <circle cx="1340" cy="210" r="2"/><circle cx="1240" cy="250" r="1.5"/>
+        <circle cx="180" cy="720" r="2"/><circle cx="260" cy="680" r="1.5"/><circle cx="340" cy="740" r="2"/>
+        <circle cx="1100" cy="680" r="1.5"/><circle cx="1200" cy="650" r="2"/><circle cx="1280" cy="720" r="1.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="cluster" style="left:8%;top:22%"><i style="left:10px;top:20px"></i><i style="left:28px;top:12px"></i><i style="left:40px;top:30px"></i><i style="left:18px;top:42px"></i><i style="left:55px;top:18px"></i><i style="left:70px;top:40px"></i></div>
+  <div class="cluster" style="right:10%;top:28%"><i style="left:8px;top:16px"></i><i style="left:24px;top:28px"></i><i style="left:44px;top:10px"></i><i style="left:60px;top:34px"></i><i style="left:36px;top:48px"></i></div>
+  <div class="cluster" style="left:14%;bottom:16%"><i style="left:12px;top:14px"></i><i style="left:30px;top:26px"></i><i style="left:48px;top:12px"></i><i style="left:62px;top:32px"></i></div>
+</div>
 <div class="stage">
   <header class="top">
     <div>
       <div class="brand">Фабрика будущего · Concept I</div>
       <h1>Планетарий <em>разделов</em></h1>
     </div>
-    <p class="hint" id="hint">Клик по планете — войти в раздел.<br/><kbd>Esc</kbd> назад · ← → переключить раздел</p>
+    <p class="hint" id="hint">Полная галактика: туманности, пыль, созвездия, пояса.<br/>Клик по планете — раздел. <kbd>Esc</kbd> · ← →</p>
   </header>
   <div class="viewport">
     <div class="galaxy" id="galaxy"></div>
@@ -159,7 +202,7 @@ h1 em{font-style:normal;color:var(--core)}
   </div>
   <footer class="chrome">
     <span class="pill">7 планет = 7 разделов</span>
-    <span>Пункты = луны · цвет луны = owner</span>
+    <span>Туманности · пыль · созвездия · астероидный пояс</span>
     <span class="pill" id="status">обзор</span>
   </footer>
 </div>
@@ -172,12 +215,30 @@ function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 
 const galaxy=document.getElementById("galaxy");
 const plane=document.createElement("div"); plane.className="orbit-plane"; galaxy.appendChild(plane);
+
+// asteroid belts (visual, behind planets)
+[200, 290, 380].forEach((rr,bi)=>{
+  const belt=document.createElement("div"); belt.className="belt";
+  belt.style.width=belt.style.height=(rr*2)+"px";
+  belt.style.animationDuration=(90+bi*40)+"s";
+  belt.style.animationDirection=bi%2?"reverse":"normal";
+  for(let k=0;k<18;k++){
+    const rock=document.createElement("span"); rock.className="rock";
+    const ang=(k/18)*Math.PI*2;
+    rock.style.left=(50+Math.cos(ang)*50)+"%";
+    rock.style.top=(50+Math.sin(ang)*50)+"%";
+    if(k%3===0){rock.style.width="4px";rock.style.height="4px"}
+    belt.appendChild(rock);
+  }
+  plane.appendChild(belt);
+});
+
 const core=document.createElement("div"); core.className="core"; core.innerHTML="Фабрика<br/>будущего"; plane.appendChild(core);
 
 const N=DATA.sections.length;
 const planets=[];
 DATA.sections.forEach((sec,si)=>{
-  const r=110+si*38; // px radius of orbit
+  const r=110+si*38;
   const orbit=document.createElement("div"); orbit.className="orbit";
   orbit.style.width=orbit.style.height=(r*2)+"px"; plane.appendChild(orbit);
   const size=Math.max(42, Math.min(68, 34+sec.n*1.1));
@@ -223,8 +284,7 @@ function enter(si){
   moonsEl.style.setProperty("--c", c);
   const sc=document.createElement("div"); sc.className="sec-core"; sc.style.setProperty("--c",c);
   sc.innerHTML=esc(SHORT[sec.name]||sec.name); moonsEl.appendChild(sc);
-  // orbit rings for years
-  [90,130,170].forEach((rr,i)=>{
+  [90,130,170].forEach((rr)=>{
     const ring=document.createElement("div");
     ring.style.cssText=`position:absolute;left:50%;top:50%;width:${rr*2}px;height:${rr*2}px;border-radius:50%;border:1px dashed rgba(126,200,227,.18);transform:translate(-50%,-50%);pointer-events:none`;
     moonsEl.appendChild(ring);
@@ -250,7 +310,6 @@ function enter(si){
   }).join("");
   listEl.querySelectorAll(".row").forEach(r=>r.addEventListener("click",()=>hilite(+r.dataset.pi)));
   detail.classList.add("open"); detail.setAttribute("aria-hidden","false");
-  // moon animation loop local
   const m0=performance.now();
   function mtick(now){
     if(current!==si) return;
