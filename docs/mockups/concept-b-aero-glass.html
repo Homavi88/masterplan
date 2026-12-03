@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept B — Аэростекло · Фабрика будущего</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #163047;
+    --sky: #3d8fb5;
+    --mint: #5eb7a3;
+    --glass: rgba(255, 255, 255, 0.55);
+    --glass-strong: rgba(255, 255, 255, 0.78);
+    --line: rgba(22, 48, 71, 0.12);
+    --muted: #4f6d80;
+    --signal: #e09a3e;
+    --wash: #e8f2f6;
+    --font-display: "Exo 2", sans-serif;
+    --font-body: "Outfit", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 12% 8%, rgba(94, 183, 163, 0.28), transparent 55%),
+      radial-gradient(800px 480px at 88% 18%, rgba(61, 143, 181, 0.22), transparent 50%),
+      radial-gradient(700px 500px at 50% 100%, rgba(224, 154, 62, 0.12), transparent 45%),
+      linear-gradient(165deg, #f4fafc, var(--wash) 40%, #dceaf0);
+    overflow: hidden;
+  }
+  .orbits {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  }
+  .orbits span {
+    position: absolute;
+    border: 1px solid rgba(61, 143, 181, 0.18);
+    border-radius: 50%;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .orbits span:nth-child(1) { width: 42vw; height: 42vw; left: -8%; top: 10%; }
+  .orbits span:nth-child(2) { width: 28vw; height: 28vw; right: 4%; top: 22%; animation-delay: -4s; }
+  .orbits span:nth-child(3) { width: 60vw; height: 60vw; left: 30%; bottom: -28%; animation-delay: -8s; border-color: rgba(94,183,163,0.15); }
+  @keyframes drift {
+    from { transform: translate(0,0) rotate(0deg); }
+    to { transform: translate(12px, -18px) rotate(4deg); }
+  }
+
+  .deck { height: 100dvh; position: relative; z-index: 2; }
+  .slide {
+    position: absolute; inset: 0;
+    display: grid; align-content: center;
+    padding: clamp(1.3rem, 4.5vw, 3.5rem) clamp(1.3rem, 5.5vw, 4.5rem);
+    opacity: 0; visibility: hidden;
+    transform: translateY(22px) scale(0.985);
+    transition: opacity .5s ease, transform .55s cubic-bezier(.2,.7,.2,1), visibility .5s;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+
+  .glass {
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: clamp(1.1rem, 2.5vw, 1.6rem);
+    box-shadow: 0 18px 50px rgba(22, 48, 71, 0.06);
+    max-width: 980px;
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sky);
+    margin-bottom: 0.7rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.1rem, 5.8vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 13ch;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+  }
+  .lede {
+    margin-top: 0.85rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.55vw, 1.15rem);
+    line-height: 1.55;
+    max-width: 44ch;
+  }
+
+  .beads {
+    display: flex; align-items: center; gap: 0;
+    margin: 1.2rem 0 0.4rem;
+    flex-wrap: wrap;
+  }
+  .beads .y {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sky);
+    margin-right: 0.45rem;
+  }
+  .beads b {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: rgba(61,143,181,0.2);
+    border: 2px solid transparent;
+    margin-right: 0.35rem;
+  }
+  .beads b.on {
+    background: var(--mint);
+    border-color: rgba(255,255,255,0.8);
+    box-shadow: 0 0 0 3px rgba(94,183,163,0.2);
+  }
+  .beads .pipe {
+    width: 18px; height: 2px;
+    background: rgba(61,143,181,0.25);
+    margin: 0 0.2rem 0 0;
+  }
+
+  .map {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 0.7rem;
+    margin-top: 1.2rem;
+  }
+  @media (max-width: 720px) { .map { grid-template-columns: 1fr 1fr; } }
+  .map article {
+    background: var(--glass-strong);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 0.9rem;
+    opacity: 0; transform: translateY(12px);
+  }
+  .slide.active .map article { animation: rise .5s ease forwards; }
+  .slide.active .map article:nth-child(1){animation-delay:.05s}
+  .slide.active .map article:nth-child(2){animation-delay:.1s}
+  .slide.active .map article:nth-child(3){animation-delay:.15s}
+  .slide.active .map article:nth-child(4){animation-delay:.2s}
+  .slide.active .map article:nth-child(5){animation-delay:.25s}
+  .slide.active .map article:nth-child(6){animation-delay:.3s}
+  .slide.active .map article:nth-child(7){animation-delay:.35s}
+  @keyframes rise { to { opacity:1; transform:none; } }
+  .map .n {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--sky);
+  }
+  .map h3 {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0.2rem 0 0.35rem;
+  }
+  .map p { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+
+  .rows { list-style: none; margin-top: 0.9rem; }
+  .rows li {
+    display: grid;
+    grid-template-columns: 5rem 1fr minmax(7rem, auto);
+    gap: 0.7rem;
+    align-items: baseline;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(0.88rem, 1.3vw, 1.02rem);
+    line-height: 1.35;
+  }
+  @media (max-width: 640px) {
+    .rows li { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+  .own {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--mint);
+  }
+  .time {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: right;
+  }
+  .chip {
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+
+  .owner-flow {
+    display: flex; flex-wrap: wrap; gap: 0.55rem;
+    margin-top: 1.2rem;
+  }
+  .owner-flow span {
+    background: var(--glass-strong);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.55rem 0.9rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .owner-flow span em {
+    font-style: normal;
+    color: var(--sky);
+    margin-left: 0.35rem;
+  }
+
+  .chrome {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 5vw, 3rem);
+    background: linear-gradient(180deg, transparent, rgba(232, 242, 246, 0.92) 40%);
+    font-size: 0.76rem; color: var(--muted);
+  }
+  .dots { display: flex; gap: 0.4rem; align-items: center; }
+  .dots i {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(22,48,71,0.18);
+    display: inline-block;
+  }
+  .dots i.on { background: var(--sky); transform: scale(1.3); }
+  .hint { letter-spacing: 0.04em; }
+  @media (max-width: 520px) { .hint { display: none; } }
+</style>
+</head>
+<body>
+  <div class="orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="deck" id="deck">
+
+    <section class="slide active">
+      <div class="glass">
+        <p class="brand">Фабрика будущего</p>
+        <h1>Аэростекло</h1>
+        <p class="lede">Прозрачная оболочка над операционным планом 26–27: разделы светятся сквозь timeline.</p>
+        <div class="beads">
+          <span class="y">2026</span><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b>
+          <span class="pipe"></span>
+          <span class="y">2027</span><b class="on"></b><b class="on"></b><b></b><b></b>
+          <span class="pipe"></span>
+          <span class="y">2028</span><b class="on"></b><b></b><b></b><b></b>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Разделы · лист 26–27</p>
+        <h2>Семь модулей фабрики</h2>
+        <div class="map">
+          <article><div class="n">08</div><h3>Safety &amp; Sustainability</h3><p>Risk, contractors, Stellar, ROP, compliance</p></article>
+          <article><div class="n">03</div><h3>Security &amp; Market Safety</h3><p>Drone, BCP, security digi</p></article>
+          <article><div class="n">17</div><h3>Quality</h3><p>QMS, Process Control, Change &amp; PM</p></article>
+          <article><div class="n">03</div><h3>DIGI &amp; IT</h3><p>TOP digi stack, Newtone 2.0</p></article>
+          <article><div class="n">28</div><h3>Delivery</h3><p>Capex, OPEN+, loss, product</p></article>
+          <article><div class="n">13</div><h3>Cost</h3><p>SP, cost variance, DIM waste</p></article>
+          <article><div class="n">13</div><h3>Morale</h3><p>Talents, org eff, MoF prep</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Safety &amp; Sustainability</p>
+        <h2>Риск, среда, compliance</h2>
+        <div class="beads"><span class="y">Timeline</span><b class="on"></b><b class="on"></b><b class="on"></b><span class="pipe"></span><b class="on"></b><b class="on"></b></div>
+        <ul class="rows">
+          <li><span class="own">KIS</span><div>Risk Mngnt competence boost · NTD safety · WAH progression<span class="chip">Cascade</span></div><span class="time">’26 → ’28</span></li>
+          <li><span class="own">KIS</span><div>Contractors safety · Stellar risk system<span class="chip">MoF</span></div><span class="time">JAN–OCT’26</span></li>
+          <li><span class="own">KIS</span><div>ROP: Strategy validation &amp; deployment</div><span class="time">→ Q3’27</span></li>
+          <li><span class="own">AMI</span><div>Fire protection renewal CC · Reverse Logistics risk</div><span class="time">→ Q2’27</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Quality · 17 пунктов</p>
+        <h2>Стекло процесса</h2>
+        <ul class="rows">
+          <li><span class="own">VKO</span><div>Quality Management review · QMS simplification · Audits<span class="chip">AIR</span></div><span class="time">FEB–OCT’26</span></li>
+          <li><span class="own">VKO/KIS</span><div>BRD Quality &amp; Safety AI navigator (Thesis)<span class="chip">MoF</span></div><span class="time">JAN–DEC’26</span></li>
+          <li><span class="own">VKO</span><div>Process Control fundamentals · control mapping · CpK<span class="chip">MoF</span></div><span class="time">FEB–SEPT’26</span></li>
+          <li><span class="own">PYA</span><div>Vision + KOHL / WLS / DiGi CL / Control Room Primary SFP<span class="chip">MoF</span></div><span class="time">JAN–DEC’26</span></li>
+          <li><span class="own">SGU</span><div>EVA platform · CRaRM pilot<span class="chip">MoF</span></div><span class="time">JAN–DEC’26</span></li>
+          <li><span class="own">AMI</span><div>Project management mastering<span class="chip">Cascade · MoF</span></div><span class="time">JAN–JUN’26</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Delivery · 28 пунктов</p>
+        <h2>Главный поток мощности</h2>
+        <ul class="rows">
+          <li><span class="own">PY</span><div>Recon · LTK · LU34 · DIET · SFP kitchen · capacity readiness</div><span class="time">’26 → ’27</span></li>
+          <li><span class="own">AMI</span><div>Atlas Phase 1–3 · Ex Leaf WH<span class="chip">Cascade</span></div><span class="time">→ Q2’28</span></li>
+          <li><span class="own">OAS</span><div>ICDC prototyping · R&amp;D capabilities · Product pipeline<span class="chip">Cascade · MoF</span></div><span class="time">→ Q3’28</span></li>
+          <li><span class="own">PY</span><div>OPEN+ Phase 2 · HERCA · UPDT/PDT loss elimination<span class="chip">Cascade · MoF</span></div><span class="time">JAN–DEC’26</span></li>
+          <li><span class="own">OAS</span><div>NTD Flavors · BCP AC/capsules · Project CHIL</div><span class="time">JAN–DEC’26</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Security · DIGI · Cost</p>
+        <h2>Параллельные контуры</h2>
+        <ul class="rows">
+          <li><span class="own">AMI</span><div>Drone protection of main factory assets</div><span class="time">→ Q4’27</span></li>
+          <li><span class="own">NSM</span><div>Crisis/BCP validation · Security digi upgrade<span class="chip">Cascade · MoF</span></div><span class="time">’26 → ’28</span></li>
+          <li><span class="own">SG/MM</span><div>TOP digi: PLM, STELLAR, MDM, Data Catalog… · Process Catalog<span class="chip">Cascade · MoF</span></div><span class="time">JAN–DEC’26</span></li>
+          <li><span class="own">EGE</span><div>Newtone 2.0 reporting automation</div><span class="time">AUG–DEC’26</span></li>
+          <li><span class="own">SG</span><div>Cost Deployment · LE Pillar · DIM/Tobacco waste<span class="chip">Cascade · $ mio</span></div><span class="time">→ Q3’28</span></li>
+          <li><span class="own">PY</span><div>SP inventory &amp; R&amp;M cost control<span class="chip">Cascade · MoF</span></div><span class="time">’26 → ’28</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Morale · 13 пунктов</p>
+        <h2>Люди готовят MoF</h2>
+        <ul class="rows">
+          <li><span class="own">MKH</span><div>Employer of Choice · admin renovation · Mofera · MOF Governance</div><span class="time">’26 → Q2’27</span></li>
+          <li><span class="own">SKU</span><div>«Твой Голос» / Pulse · Renaissance 3.0 · YT Program · Izhora University</div><span class="time">JAN–DEC’26</span></li>
+          <li><span class="own">PY</span><div>Technical Training → Izhora University · Mega Cells assessment</div><span class="time">JAN–SEPT’26</span></li>
+          <li><span class="own">SKU</span><div>Ecology governance validation &amp; deployment</div><span class="time">JAN–JUN’26</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Владельцы</p>
+        <h2>Сигнатуры на стекле</h2>
+        <p class="lede">Коды владельцев с листа 26–27 — как подписи под прозрачными модулями.</p>
+        <div class="owner-flow">
+          <span>PY<em>22</em></span>
+          <span>OAS<em>12</em></span>
+          <span>VKO<em>8</em></span>
+          <span>SG<em>7</em></span>
+          <span>KIS<em>6</em></span>
+          <span>AMI<em>6</em></span>
+          <span>SKU<em>5</em></span>
+          <span>PYA<em>3</em></span>
+          <span>EGE<em>3</em></span>
+          <span>MKH<em>3</em></span>
+          <span>NSM<em>2</em></span>
+          <span>SGU<em>2</em></span>
+          <span>AS<em>2</em></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="glass">
+        <p class="brand">Фабрика будущего</p>
+        <h1>План читается насквозь</h1>
+        <p class="lede">85 пунктов уже в листе 26–27. Concept B делает разделы, владельцев и timeline прозрачными для leadership-сессии.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="chrome">
+    <span id="counter">1 / 9</span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <span class="hint">← → · ↑ ↓ · Space · Home End</span>
+  </div>
+
+<script>
+(function () {
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = document.getElementById("dots");
+  const counter = document.getElementById("counter");
+  slides.forEach((_, idx) => {
+    const d = document.createElement("i");
+    if (idx === 0) d.classList.add("on");
+    dots.appendChild(d);
+  });
+  const dotNodes = [...dots.querySelectorAll("i")];
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    dotNodes.forEach((d, idx) => d.classList.toggle("on", idx === i));
+    counter.textContent = (i + 1) + " / " + slides.length;
+  }
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "ArrowUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); show(0); }
+    else if (e.key === "End") { e.preventDefault(); show(slides.length - 1); }
+  });
+  let tx = null;
+  window.addEventListener("touchstart", (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+  window.addEventListener("touchend", (e) => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].screenX - tx;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, { passive: true });
+  show(0);
+})();
+</script>
+</body>
+</html>

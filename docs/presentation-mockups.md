@@ -1,60 +1,88 @@
-# Presentation mockups — RU MNF Master Plan 2027+
+# Presentation mockups — Фабрика будущего (лист 26–27)
 
-Три self-contained HTML-концепта для one-page презентации по Excel `RU MNF Master Plan 2027+.xlsx`.
+Self-contained HTML-концепты для презентации по листу **RU MNF Masterplan 26-27** в Excel `RU MNF Master Plan 2027+.xlsx`.
 
-**Открыть в браузере:** [docs/mockups/index.html](mockups/index.html) — chooser со ссылками на A / B / C.
+**Открыть в браузере:** [docs/mockups/index.html](mockups/index.html)
 
-Навигация в макетах: ← → (также ↑ ↓ / Space, Home/End; на C ещё кнопки).
+Навигация: ← → (также ↑ ↓ / Space, Home/End).
 
----
-
-## A — Стальной чертёж
-
-**Файл:** [mockups/concept-a-steel-blueprint.html](mockups/concept-a-steel-blueprint.html)
-
-**Идея:** Industrial blueprint — сетка, стальной cyan, Unbounded + Manrope + IBM Plex Mono. План как чертёж цеха.
-
-**Когда уместен:** Операционные / engineering reviews, аудитория привыкла к таблицам и кодам владельцев (PY, KIS, VKO).
-
-**Плюсы:** Чёткая иерархия данных (owner → action → KPI); «технический» тон совпадает с manufacturing.  
-**Минусы:** Холоднее для Morale/people-слайдов; меньше narrative-драйва, чем у B.
+Данные: 7 разделов · 85 пунктов · владельцы (PY, OAS, VKO…) · timeline 2026→2028. Фокус только на листе 26–27.
 
 ---
 
-## B — Каскад горизонтов
+## Фаворит — D ⭐
 
-**Файл:** [mockups/concept-b-horizon-cascade.html](mockups/concept-b-horizon-cascade.html)
+### D — Галактический атлас
 
-**Идея:** Story по оси времени 2026→2029. Literata + Onest, forest/teal/amber. Годы как rail на каждом слайде.
+**Файл:** [mockups/concept-d-galaxy-atlas.html](mockups/concept-d-galaxy-atlas.html)
 
-**Когда уместен:** Leadership / strategy session, где важно «откуда каскадим в пустой 2027+».
+**Идея:** Deep-space атлас (teal / copper / ember / ice). Unbounded + Figtree. Каждая галактика — система с орбитами 2026 / 2027 / 2028; планеты кликабельны, цвет = owner, размер = Cascade/MoF.
 
-**Плюсы:** Лучше всего объясняет два листа Excel; сильный сюжетный ход.  
-**Минусы:** Меньше «сканируемости» по всем 8 кластерам сразу; Delivery-детали ужаты в strip.
+**Статус:** выбран пользователем как основной макет. Не менять без явного запроса.
 
 ---
 
-## C — Атлас кластеров
+## Новые галактические варианты (F / G / H)
 
-**Файл:** [mockups/concept-c-cluster-atlas.html](mockups/concept-c-cluster-atlas.html)
+Та же метафора (раздел = галактика, пункт = планета), но другой визуальный язык — не орбиты D и не спираль E.
 
-**Идея:** Пространственная карта 8 KPI-кластеров + density meters. Geologica + IBM Plex Sans, olive/slate/copper.
+### F — Астролябия созвездий
 
-**Когда уместен:** Steering committee: быстро увидеть densest zones и провалиться в actions.
+**Файл:** [mockups/concept-f-star-chart.html](mockups/concept-f-star-chart.html)
 
-**Плюсы:** Лучший обзор структуры; явный сигнал про пустой Resilience и пустые Pillars.  
-**Минусы:** Меньше «hero brand» на внутренних слайдах; timeline-нарратив слабее, чем у B.
+**Идея:** Карта неба / астролябия. Space Grotesk + IBM Plex Sans, cyan/sand. Радиус от полюса = год; constellation-линии связывают одинаковый owner внутри раздела.
+
+**Когда уместен:** Когда хочется «картографию», а не солнечную систему.
+
+### G — Звёздный коридор
+
+**Файл:** [mockups/concept-g-starlane.html](mockups/concept-g-starlane.html)
+
+**Идея:** Warp / flythrough. Archivo + Karla, ember/gold. Галактики = шлюзы на трассе; годы = кольца, сквозь которые летишь; планеты дрейфуют в перспективе.
+
+**Когда уместен:** Максимально кинематографичный проход по плану.
+
+### H — Рой туманностей
+
+**Файл:** [mockups/concept-h-nebula-swarm.html](mockups/concept-h-nebula-swarm.html)
+
+**Идея:** Мягкие nebula-облака. Sora + Work Sans, mint/coral. Планеты дрейфуют в рое; ось X ≈ горизонт года; лента timeline внизу кадра.
+
+**Когда уместен:** Более «органический» космос, меньше HUD.
+
+---
+
+## Также космос — E
+
+### E — Спиральный горизонт
+
+**Файл:** [mockups/concept-e-spiral-horizon.html](mockups/concept-e-spiral-horizon.html)
+
+**Идея:** Год как рукав спирали. Syne + Instrument Sans.
+
+---
+
+## Ранее — A / B / C
+
+Сохранены как альтернативы без космоса.
+
+- **A** [Вольт-линия](mockups/concept-a-volt-line.html) — engineering HUD  
+- **B** [Аэростекло](mockups/concept-b-aero-glass.html) — спокойная leadership-сессия  
+- **C** [Хроносетка](mockups/concept-c-chrono-grid.html) — planning / даты  
 
 ---
 
 ## Рекомендация
 
-**Стартовать с B (Каскад горизонтов)** для первой leadership-версии: он лучше всего продаёт смысл двух листов (полный 26–27 → каркас 2027+).  
-Для рабочей сессии с владельцами кластеров — **гибрид B→C**: титул/горизонт из B, atlas + density из C.  
-**A** оставить как visual language для drill-down приложений (списки actions с owner/KPI).
+**Публиковать / показывать D.**  
+F / G / H — варианты на выбор, если нужен другой космический тон.  
+E — запасной космический. A/B/C — некосмический тон.
 
 ## Скриншоты (титульный слайд)
 
-- A: [mockups/media/concept-a-steel-blueprint.png](mockups/media/concept-a-steel-blueprint.png)
-- B: [mockups/media/concept-b-horizon-cascade.png](mockups/media/concept-b-horizon-cascade.png)
-- C: [mockups/media/concept-c-cluster-atlas.png](mockups/media/concept-c-cluster-atlas.png)
+- D: [mockups/media/concept-d-galaxy-atlas.png](mockups/media/concept-d-galaxy-atlas.png)
+- F: [mockups/media/concept-f-star-chart.png](mockups/media/concept-f-star-chart.png)
+- G: [mockups/media/concept-g-starlane.png](mockups/media/concept-g-starlane.png)
+- H: [mockups/media/concept-h-nebula-swarm.png](mockups/media/concept-h-nebula-swarm.png)
+- E: [mockups/media/concept-e-spiral-horizon.png](mockups/media/concept-e-spiral-horizon.png)
+- A / B / C: `mockups/media/concept-a-volt-line.png`, `concept-b-aero-glass.png`, `concept-c-chrono-grid.png`

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept C — Хроносетка · Фабрика будущего</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #12252b;
+    --teal: #0f6e6a;
+    --teal-bright: #1a9b94;
+    --amber: #c9851a;
+    --grid: rgba(15, 110, 106, 0.11);
+    --panel: #f7fbfb;
+    --muted: #4d6469;
+    --soft: #d7e6e4;
+    --font-display: "Chakra Petch", sans-serif;
+    --font-body: "Albert Sans", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background:
+      linear-gradient(90deg, transparent 0 79px, var(--grid) 79px 80px),
+      linear-gradient(0deg, transparent 0 39px, var(--grid) 39px 40px),
+      linear-gradient(145deg, #eef6f5 0%, var(--panel) 45%, #e3efed 100%);
+    background-size: 80px 80px, 80px 40px, auto;
+    overflow: hidden;
+  }
+  .pulse-bar {
+    position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 5;
+    background: linear-gradient(90deg, var(--teal), var(--amber), var(--teal-bright));
+    background-size: 200% 100%;
+    animation: pulse 4.5s linear infinite;
+  }
+  @keyframes pulse { to { background-position: 200% 0; } }
+
+  .deck { height: 100dvh; position: relative; z-index: 2; }
+  .slide {
+    position: absolute; inset: 0;
+    display: grid; align-content: center;
+    padding: clamp(1.4rem, 4.5vw, 3.5rem) clamp(1.3rem, 5.5vw, 4.5rem);
+    opacity: 0; visibility: hidden;
+    transform: scale(1.02);
+    transition: opacity .45s ease, transform .5s cubic-bezier(.2,.75,.2,1), visibility .45s;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+
+  .brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 6vw, 4.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    max-width: 11ch;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3.3vw, 2.45rem);
+    line-height: 1.08;
+    max-width: 18ch;
+  }
+  .lede {
+    margin-top: 0.95rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.55vw, 1.16rem);
+    line-height: 1.55;
+    max-width: 44ch;
+  }
+
+  .chrono {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.55rem 1rem;
+    margin-top: 1.4rem;
+    max-width: 720px;
+    align-items: center;
+  }
+  .chrono .lab {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--teal);
+  }
+  .chrono .track {
+    height: 14px;
+    background: var(--soft);
+    position: relative;
+    overflow: hidden;
+  }
+  .chrono .track i {
+    position: absolute; top: 0; bottom: 0;
+    background: var(--teal-bright);
+  }
+  .chrono .track.y26 i { left: 0; width: 55%; }
+  .chrono .track.y27 i { left: 55%; width: 28%; background: var(--teal); }
+  .chrono .track.y28 i { left: 83%; width: 17%; background: var(--amber); }
+  .slide.active .chrono .track i {
+    animation: fill .7s ease both;
+  }
+  @keyframes fill { from { transform: scaleX(0); transform-origin: left; } to { transform: none; } }
+
+  .sec-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    gap: 0.4rem;
+    margin-top: 1.4rem;
+    max-width: 960px;
+  }
+  @media (max-width: 900px) { .sec-grid { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 560px) { .sec-grid { grid-template-columns: repeat(2, 1fr); } }
+  .sec-grid div {
+    border: 1px solid rgba(15,110,106,0.2);
+    background: rgba(247,251,251,0.85);
+    padding: 0.7rem 0.55rem;
+    text-align: center;
+    opacity: 0; transform: translateY(8px);
+  }
+  .slide.active .sec-grid div { animation: cell .4s ease forwards; }
+  .slide.active .sec-grid div:nth-child(1){animation-delay:.05s}
+  .slide.active .sec-grid div:nth-child(2){animation-delay:.1s}
+  .slide.active .sec-grid div:nth-child(3){animation-delay:.15s}
+  .slide.active .sec-grid div:nth-child(4){animation-delay:.2s}
+  .slide.active .sec-grid div:nth-child(5){animation-delay:.25s}
+  .slide.active .sec-grid div:nth-child(6){animation-delay:.3s}
+  .slide.active .sec-grid div:nth-child(7){animation-delay:.35s}
+  @keyframes cell { to { opacity:1; transform:none; } }
+  .sec-grid strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--teal);
+  }
+  .sec-grid span {
+    font-size: 0.68rem;
+    line-height: 1.25;
+    color: var(--muted);
+  }
+
+  .matrix { margin-top: 1rem; max-width: 900px; }
+  .matrix .head, .matrix .row {
+    display: grid;
+    grid-template-columns: 4.5rem 1.4fr 1fr 7.5rem;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid rgba(15,110,106,0.14);
+    font-size: clamp(0.84rem, 1.25vw, 0.98rem);
+  }
+  .matrix .head {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border-bottom-color: var(--teal);
+  }
+  @media (max-width: 700px) {
+    .matrix .head { display: none; }
+    .matrix .row { grid-template-columns: 1fr; gap: 0.15rem; padding: 0.7rem 0; }
+  }
+  .own {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .ms { color: var(--muted); font-size: 0.86em; }
+  .tl {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .flag {
+    display: inline-block;
+    margin-left: 0.3rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .gantt {
+    margin-top: 1.2rem;
+    display: grid;
+    gap: 0.55rem;
+    max-width: 860px;
+  }
+  .gantt .item {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.7rem;
+    align-items: center;
+  }
+  @media (max-width: 600px) { .gantt .item { grid-template-columns: 1fr; } }
+  .gantt .lab {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .gantt .bar-wrap {
+    height: 18px;
+    background: var(--soft);
+    position: relative;
+  }
+  .gantt .bar {
+    position: absolute; top: 2px; bottom: 2px;
+    background: linear-gradient(90deg, var(--teal-bright), var(--teal));
+  }
+  .gantt .bar.amber { background: linear-gradient(90deg, var(--amber), #a86b12); }
+  .slide.active .gantt .bar { animation: fill .65s ease both; }
+
+  .owner-table {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    max-width: 760px;
+  }
+  @media (max-width: 640px) { .owner-table { grid-template-columns: repeat(2, 1fr); } }
+  .owner-table div {
+    border: 1px solid rgba(15,110,106,0.18);
+    padding: 0.7rem 0.75rem;
+    background: rgba(247,251,251,0.9);
+  }
+  .owner-table strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+  }
+  .owner-table span { display: block; font-size: 0.78rem; color: var(--muted); }
+
+  .chrome {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 5vw, 3rem);
+    background: linear-gradient(180deg, transparent, rgba(238, 246, 245, 0.95) 40%);
+    font-size: 0.76rem; color: var(--muted);
+  }
+  .nav-btns { display: flex; gap: 0.4rem; }
+  .nav-btns button {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid rgba(15,110,106,0.25);
+    background: rgba(247,251,251,0.9);
+    color: var(--ink);
+    padding: 0.35rem 0.65rem;
+    cursor: pointer;
+  }
+  .nav-btns button:hover { border-color: var(--teal); color: var(--teal); }
+  .dots { display: flex; gap: 0.35rem; }
+  .dots i {
+    width: 10px; height: 3px;
+    background: rgba(18,37,43,0.18);
+    display: inline-block;
+  }
+  .dots i.on { background: var(--amber); }
+  .hint { letter-spacing: 0.04em; }
+  @media (max-width: 520px) { .hint { display: none; } }
+</style>
+</head>
+<body>
+  <div class="pulse-bar" aria-hidden="true"></div>
+  <div class="deck" id="deck">
+
+    <section class="slide active">
+      <p class="brand">Фабрика будущего</p>
+      <h1>Хроно-<br>сетка</h1>
+      <p class="lede">Master Plan 26–27 как временная решётка: месяцы 2026, кварталы 2027–2028, пункты на пересечении.</p>
+      <div class="chrono">
+        <span class="lab">2026</span><div class="track y26"><i></i></div>
+        <span class="lab">2027</span><div class="track y27"><i></i></div>
+        <span class="lab">2028</span><div class="track y28"><i></i></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Разделы × плотность</p>
+      <h2>Сетка из семи блоков</h2>
+      <p class="lede">85 пунктов · данные листа «RU MNF Masterplan 26-27».</p>
+      <div class="sec-grid">
+        <div><strong>8</strong><span>Safety</span></div>
+        <div><strong>3</strong><span>Security</span></div>
+        <div><strong>17</strong><span>Quality</span></div>
+        <div><strong>3</strong><span>DIGI</span></div>
+        <div><strong>28</strong><span>Delivery</span></div>
+        <div><strong>13</strong><span>Cost</span></div>
+        <div><strong>13</strong><span>Morale</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Safety · Security · DIGI</p>
+      <h2>Ранние и длинные треки</h2>
+      <div class="matrix">
+        <div class="head"><span>Owner</span><span>Пункт</span><span>Веха</span><span>Timeline</span></div>
+        <div class="row"><span class="own">KIS</span><div>Risk competence boost · WAH progression<span class="flag">Cascade</span></div><span class="ms">Risk management</span><span class="tl">JAN’26 → Q2’28</span></div>
+        <div class="row"><span class="own">KIS</span><div>Stellar risk system<span class="flag">MoF</span></div><span class="ms">Tools / Systems</span><span class="tl">JAN–OCT’26</span></div>
+        <div class="row"><span class="own">AMI</span><div>Drone protection main assets</div><span class="ms">BCP</span><span class="tl">JAN’26 → Q4’27</span></div>
+        <div class="row"><span class="own">NSM</span><div>Crisis/BCP validation · Security digi<span class="flag">Cascade · MoF</span></div><span class="ms">BCP / S&amp;MS</span><span class="tl">’26 → Q3’28</span></div>
+        <div class="row"><span class="own">SG</span><div>TOP digi stack · Process Catalog<span class="flag">Cascade · MoF</span></div><span class="ms">Digitalization</span><span class="tl">JAN–DEC’26</span></div>
+        <div class="row"><span class="own">EGE</span><div>Newtone 2.0 reporting</div><span class="ms">Newtone 2.0</span><span class="tl">AUG–DEC’26</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Quality · 17</p>
+      <h2>Матрица качества</h2>
+      <div class="matrix">
+        <div class="head"><span>Owner</span><span>Пункт</span><span>Веха</span><span>Timeline</span></div>
+        <div class="row"><span class="own">VKO</span><div>QMS review · docs simplification · audits</div><span class="ms">QMS enhancement</span><span class="tl">FEB–OCT’26</span></div>
+        <div class="row"><span class="own">VKO</span><div>Process Control fundamentals · mapping · CpK<span class="flag">MoF</span></div><span class="ms">Process Control</span><span class="tl">FEB–SEPT’26</span></div>
+        <div class="row"><span class="own">PYA</span><div>Vision · KOHL / WLS / DiGi CL · Control Room<span class="flag">MoF</span></div><span class="ms">Process Control</span><span class="tl">JAN–DEC’26</span></div>
+        <div class="row"><span class="own">SGU</span><div>EVA platform · CRaRM pilot<span class="flag">MoF</span></div><span class="ms">Change &amp; PM</span><span class="tl">JAN–DEC’26</span></div>
+        <div class="row"><span class="own">AMI</span><div>Project management mastering<span class="flag">Cascade · MoF</span></div><span class="ms">Change &amp; PM</span><span class="tl">JAN–JUN’26</span></div>
+        <div class="row"><span class="own">EGE</span><div>Change management workshop / action planning</div><span class="ms">Change &amp; PM</span><span class="tl">JAN–SEPT’26</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Delivery · 28 · Gantt-срез</p>
+      <h2>Плотность на оси времени</h2>
+      <div class="gantt">
+        <div class="item"><span class="lab">LTK / Recon</span><div class="bar-wrap"><div class="bar" style="left:0;width:35%"></div></div></div>
+        <div class="item"><span class="lab">LU34 / DIET / SFP</span><div class="bar-wrap"><div class="bar" style="left:0;width:72%"></div></div></div>
+        <div class="item"><span class="lab">Atlas 1–3</span><div class="bar-wrap"><div class="bar amber" style="left:0;width:92%"></div></div></div>
+        <div class="item"><span class="lab">ICDC / R&amp;D</span><div class="bar-wrap"><div class="bar" style="left:0;width:78%"></div></div></div>
+        <div class="item"><span class="lab">OPEN+ / HERCA</span><div class="bar-wrap"><div class="bar" style="left:0;width:48%"></div></div></div>
+        <div class="item"><span class="lab">UPDT / PDT loss</span><div class="bar-wrap"><div class="bar" style="left:0;width:48%"></div></div></div>
+        <div class="item"><span class="lab">Product / NTD</span><div class="bar-wrap"><div class="bar amber" style="left:0;width:95%"></div></div></div>
+      </div>
+      <p class="lede" style="margin-top:1rem;font-size:0.92rem">Owners: PY (capex/OPEN+/loss) · AMI (Atlas) · OAS (ICDC/product) · EGE (licensing).</p>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Cost · Morale</p>
+      <h2>Стоимость и люди в одной сетке</h2>
+      <div class="matrix">
+        <div class="head"><span>Owner</span><span>Пункт</span><span>Раздел</span><span>Timeline</span></div>
+        <div class="row"><span class="own">SG</span><div>Cost Deployment · LE Pillar · DIM waste<span class="flag">Cascade</span></div><span class="ms">Cost</span><span class="tl">’26 → Q3’28</span></div>
+        <div class="row"><span class="own">PY</span><div>SP inventory · R&amp;M · PDM/PM Lab<span class="flag">Cascade · MoF</span></div><span class="ms">Cost</span><span class="tl">’26 → Q3’28</span></div>
+        <div class="row"><span class="own">AS</span><div>Purchase monitoring · 89* Materials</div><span class="ms">Cost</span><span class="tl">’26 → ’28</span></div>
+        <div class="row"><span class="own">MKH</span><div>Employer of Choice · Mofera · MOF Governance</div><span class="ms">Morale</span><span class="tl">’26 → Q2’27</span></div>
+        <div class="row"><span class="own">SKU</span><div>«Твой Голос» · YT · Izhora University · Ecology</div><span class="ms">Morale</span><span class="tl">JAN–DEC’26</span></div>
+        <div class="row"><span class="own">PY</span><div>Izhora University design · Mega Cells Org Eff</div><span class="ms">Morale</span><span class="tl">JAN–SEPT’26</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Владельцы · лист 26–27</p>
+      <h2>Кто занимает ячейки</h2>
+      <div class="owner-table">
+        <div><strong>PY · 22</strong><span>Delivery, Cost, Morale</span></div>
+        <div><strong>OAS · 12</strong><span>Delivery product / ICDC</span></div>
+        <div><strong>VKO · 8</strong><span>Quality</span></div>
+        <div><strong>SG · 7</strong><span>Cost, DIGI</span></div>
+        <div><strong>KIS · 6</strong><span>Safety</span></div>
+        <div><strong>AMI · 6</strong><span>Safety, Delivery, Quality</span></div>
+        <div><strong>SKU · 5</strong><span>Morale</span></div>
+        <div><strong>PYA / EGE / MKH</strong><span>по 3</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Фабрика будущего</p>
+      <h1>Время — несущая конструкция</h1>
+      <p class="lede">Concept C держит разделы и владельцев на одной хроносетке Excel 26–27. Удобно для planning review и синхронизации каскада.</p>
+    </section>
+  </div>
+
+  <div class="chrome">
+    <span id="counter">1 / 8</span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <div class="nav-btns">
+        <button type="button" id="prev" aria-label="Назад">←</button>
+        <button type="button" id="next" aria-label="Вперёд">→</button>
+      </div>
+      <span class="hint">← → · Space · Home End</span>
+    </div>
+  </div>
+
+<script>
+(function () {
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = document.getElementById("dots");
+  const counter = document.getElementById("counter");
+  slides.forEach((_, idx) => {
+    const d = document.createElement("i");
+    if (idx === 0) d.classList.add("on");
+    dots.appendChild(d);
+  });
+  const dotNodes = [...dots.querySelectorAll("i")];
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    dotNodes.forEach((d, idx) => d.classList.toggle("on", idx === i));
+    counter.textContent = (i + 1) + " / " + slides.length;
+  }
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "ArrowUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); show(0); }
+    else if (e.key === "End") { e.preventDefault(); show(slides.length - 1); }
+  });
+  document.getElementById("prev").addEventListener("click", () => show(i - 1));
+  document.getElementById("next").addEventListener("click", () => show(i + 1));
+  let tx = null;
+  window.addEventListener("touchstart", (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+  window.addEventListener("touchend", (e) => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].screenX - tx;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, { passive: true });
+  show(0);
+})();
+</script>
+</body>
+</html>
