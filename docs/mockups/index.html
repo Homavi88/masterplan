@@ -28,6 +28,8 @@
     --l: #2ec4b6;
     --m: #f0b429;
     --n: #2dd4bf;
+    --o: #d4a24a;
+    --p: #38b2a0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -220,6 +222,29 @@
   .thumb.n.has-shot { background: #03070e url("media/concept-n-nav-chart.png") center top / cover no-repeat; }
   .thumb.m.has-shot::after, .thumb.n.has-shot::after { display: none; }
 
+  .thumb.o {
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(212,162,74,.35), transparent 42%),
+      radial-gradient(circle at 30% 40%, rgba(60,184,168,.25), transparent 45%),
+      linear-gradient(160deg, #04070d, #0a121c);
+  }
+  .thumb.p {
+    background:
+      radial-gradient(ellipse at 40% 50%, rgba(56,178,160,.35), transparent 42%),
+      radial-gradient(circle at 70% 35%, rgba(201,160,74,.22), transparent 40%),
+      linear-gradient(160deg, #05080f, #0a131c);
+  }
+  .thumb.o::after, .thumb.p::after {
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.85rem; color: #e8f0f4; letter-spacing: 0.04em;
+  }
+  .thumb.o::after { content: "Мягкая орбита"; }
+  .thumb.p::after { content: "Тихая карта"; }
+  .thumb.o.has-shot { background: #04070d url("media/concept-o-soft-orbit.png") center top / cover no-repeat; }
+  .thumb.p.has-shot { background: #05080f url("media/concept-p-quiet-map.png") center top / cover no-repeat; }
+  .thumb.o.has-shot::after, .thumb.p.has-shot::after { display: none; }
+
   .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .tag {
     display: inline-block;
@@ -246,6 +271,8 @@
   .tag.l { background: var(--l); color: #04201c; }
   .tag.m { background: var(--m); color: #1a1208; }
   .tag.n { background: var(--n); color: #04201c; }
+  .tag.o { background: var(--o); color: #1a1208; }
+  .tag.p { background: var(--p); color: #04201c; }
   h2 {
     font-family: "Chakra Petch", sans-serif;
     font-size: 1.08rem;
@@ -277,6 +304,8 @@
   .cta.l { color: #1a9b8e; }
   .cta.m { color: #b87420; }
   .cta.n { color: #1a9b8e; }
+  .cta.o { color: #b87420; }
+  .cta.p { color: #1a9b8e; }
   footer {
     margin-top: 28px;
     color: var(--muted);
@@ -291,15 +320,37 @@
     <header>
       <div class="eyebrow">Фабрика будущего · лист Excel 26–27</div>
       <h1>Интерактив: планета = раздел</h1>
-      <p class="lead"><strong>D</strong> — locked атлас. <strong>L</strong> — планеты + полётный план. <strong>M / N</strong> — уточнения L (dive · фильтры). I / J / K — планета=раздел. Клик · Esc · ← →.</p>
+      <p class="lead"><strong>D</strong> — locked. <strong>L/M/N</strong> — планеты + flight plan. <strong>O / P</strong> — тонкий пылевой wake (не неон). I / J / K — планета=раздел. Клик · Esc · ← →.</p>
     </header>
+
+    <div class="section-label">Без шлейфа · O / P</div>
+    <div class="grid">
+      <a class="card feature" href="concept-o-soft-orbit.html">
+        <div class="thumb o" id="thumb-o" role="img" aria-label="Превью Concept O"></div>
+        <div class="body">
+          <span class="tag o">Concept O · NEW</span>
+          <h2>Мягкая орбита</h2>
+          <p>Спираль + cinematic dust wake (длинный мягкий fade, как ISS) → полный полётный план Excel.</p>
+          <span class="cta o">Открыть O →</span>
+        </div>
+      </a>
+      <a class="card feature" href="concept-p-quiet-map.html">
+        <div class="thumb p" id="thumb-p" role="img" aria-label="Превью Concept P"></div>
+        <div class="body">
+          <span class="tag p">Concept P · NEW</span>
+          <h2>Тихая карта</h2>
+          <p>Галактика на фоне + dock/фильтры; cinematic dust wake за планетами. Literata + DM Sans.</p>
+          <span class="cta p">Открыть P →</span>
+        </div>
+      </a>
+    </div>
 
     <div class="section-label">Уточнения L · M / N</div>
     <div class="grid">
       <a class="card feature" href="concept-m-orbital-run.html">
         <div class="thumb m" id="thumb-m" role="img" aria-label="Превью Concept M"></div>
         <div class="body">
-          <span class="tag m">Concept M · NEW</span>
+          <span class="tag m">Concept M</span>
           <h2>Орбитальный рейс</h2>
           <p>Dive/zoom в планету → Gantt с группировкой по вехам и прогресс-заливкой по Excel. Syne + Manrope.</p>
           <span class="cta m">Открыть M →</span>
@@ -308,7 +359,7 @@
       <a class="card feature" href="concept-n-nav-chart.html">
         <div class="thumb n" id="thumb-n" role="img" aria-label="Превью Concept N"></div>
         <div class="body">
-          <span class="tag n">Concept N · NEW</span>
+          <span class="tag n">Concept N</span>
           <h2>Навигационная карта</h2>
           <p>Галактика на фоне; раздел — dock с фильтрами owner/status + Excel Gantt. Space Grotesk + IBM Plex Sans.</p>
           <span class="cta n">Открыть N →</span>
@@ -462,7 +513,9 @@
       ["k","media/concept-k-milky-arm.png"],
       ["l","media/concept-l-planet-flight.png"],
       ["m","media/concept-m-orbital-run.png"],
-      ["n","media/concept-n-nav-chart.png"]
+      ["n","media/concept-n-nav-chart.png"],
+      ["o","media/concept-o-soft-orbit.png"],
+      ["p","media/concept-p-quiet-map.png"]
     ].forEach(([k, file]) => {
       const img = new Image();
       img.onload = () => document.getElementById("thumb-" + k)?.classList.add("has-shot");

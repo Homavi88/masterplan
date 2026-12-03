@@ -23,6 +23,26 @@ Self-contained HTML-концепты для презентации по лист
 
 ---
 
+## Без шлейфа · O / P
+
+### O — Мягкая орбита
+
+**Файл:** [mockups/concept-o-soft-orbit.html](mockups/concept-o-soft-orbit.html)
+
+**Идея:** Fraunces + Outfit. Спираль + планеты=разделы; след как в кино/ISS — **длинная рассеянная пыль с затуханием** (не неоновый UI-comet). Клик → полный flight plan по Excel 26–27.
+
+**Управление:** клик · Esc · ← →.
+
+### P — Тихая карта
+
+**Файл:** [mockups/concept-p-quiet-map.html](mockups/concept-p-quiet-map.html)
+
+**Идея:** Literata + DM Sans. Как N (галактика на фоне + dock + фильтры); cinematic dust wake за планетами.
+
+**Управление:** клик · Esc · ← → · фильтры.
+
+---
+
 ## Уточнения L · M / N
 
 ### M — Орбитальный рейс
@@ -140,6 +160,7 @@ Self-contained HTML-концепты для презентации по лист
 **D** — зафиксированный фаворит-атлас.  
 **L** — планеты на спирали + flight-plan Gantt.  
 **M / N** — уточнения L (dive+вехи / dock+фильтры).  
+**O / P** — cinematic/ISS dust wakes (длинный soft fade).  
 **I / J / K** — интерактив «планета = раздел».  
 F / G / H / E — запасные космические. A/B/C — некосмический тон.
 
@@ -149,6 +170,8 @@ F / G / H / E — запасные космические. A/B/C — некос�
 - L: [mockups/media/concept-l-planet-flight.png](mockups/media/concept-l-planet-flight.png) · detail: [mockups/media/concept-l-planet-flight-detail.png](mockups/media/concept-l-planet-flight-detail.png)
 - M: [mockups/media/concept-m-orbital-run.png](mockups/media/concept-m-orbital-run.png) · detail: [mockups/media/concept-m-orbital-run-detail.png](mockups/media/concept-m-orbital-run-detail.png)
 - N: [mockups/media/concept-n-nav-chart.png](mockups/media/concept-n-nav-chart.png) · detail: [mockups/media/concept-n-nav-chart-detail.png](mockups/media/concept-n-nav-chart-detail.png)
+- O: [mockups/media/concept-o-soft-orbit.png](mockups/media/concept-o-soft-orbit.png) · detail: [mockups/media/concept-o-soft-orbit-detail.png](mockups/media/concept-o-soft-orbit-detail.png)
+- P: [mockups/media/concept-p-quiet-map.png](mockups/media/concept-p-quiet-map.png) · detail: [mockups/media/concept-p-quiet-map-detail.png](mockups/media/concept-p-quiet-map-detail.png)
 - I: [mockups/media/concept-i-planetarium.png](mockups/media/concept-i-planetarium.png)
 - J: [mockups/media/concept-j-living-galaxy.png](mockups/media/concept-j-living-galaxy.png)
 - K: [mockups/media/concept-k-milky-arm.png](mockups/media/concept-k-milky-arm.png)
