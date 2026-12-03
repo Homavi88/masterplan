@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept A — Вольт-линия · Фабрика будущего</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0e1a14;
+    --volt: #19c37d;
+    --volt-dim: rgba(25, 195, 125, 0.18);
+    --steel: #5b6e66;
+    --mist: #e4ece7;
+    --panel: rgba(255, 255, 255, 0.72);
+    --line: rgba(14, 26, 20, 0.1);
+    --warn: #d97706;
+    --font-display: "Oxanium", sans-serif;
+    --font-body: "Sora", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background:
+      linear-gradient(105deg, transparent 0 48%, var(--volt-dim) 48% 48.4%, transparent 48.4%),
+      linear-gradient(180deg, #f5faf7 0%, var(--mist) 55%, #dfe9e3 100%),
+      repeating-linear-gradient(90deg, transparent 0 47px, rgba(25, 195, 125, 0.05) 47px 48px);
+    overflow: hidden;
+  }
+  .scan {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    background: linear-gradient(180deg, transparent 0%, rgba(25, 195, 125, 0.07) 50%, transparent 100%);
+    background-size: 100% 220%;
+    animation: scanMove 7s linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes scanMove { 0% { background-position: 0% 0%; } 100% { background-position: 0% 100%; } }
+
+  .deck { height: 100dvh; position: relative; z-index: 2; }
+  .slide {
+    position: absolute; inset: 0;
+    display: grid; align-content: center;
+    padding: clamp(1.3rem, 4.5vw, 3.5rem) clamp(1.3rem, 5.5vw, 4.5rem);
+    opacity: 0; visibility: hidden;
+    transform: translateX(36px);
+    transition: opacity .45s ease, transform .5s cubic-bezier(.2,.75,.2,1), visibility .45s;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: clamp(0.78rem, 1.3vw, 0.92rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--volt);
+    margin-bottom: 0.85rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 6vw, 4.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    max-width: 12ch;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3.4vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .lede {
+    margin-top: 1rem;
+    font-size: clamp(1rem, 1.6vw, 1.18rem);
+    line-height: 1.55;
+    color: var(--steel);
+    max-width: 42ch;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 1.6rem;
+  }
+  .meta span {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .meta span em { color: var(--volt); font-style: normal; }
+
+  .sections {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 0.65rem;
+    margin-top: 1.6rem;
+    max-width: 980px;
+  }
+  @media (max-width: 800px) { .sections { grid-template-columns: repeat(2, 1fr); } }
+  .sec {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--volt);
+    padding: 0.85rem 0.9rem;
+    opacity: 0; transform: translateY(10px);
+  }
+  .slide.active .sec { animation: up .45s ease forwards; }
+  .slide.active .sec:nth-child(1){animation-delay:.06s}
+  .slide.active .sec:nth-child(2){animation-delay:.12s}
+  .slide.active .sec:nth-child(3){animation-delay:.18s}
+  .slide.active .sec:nth-child(4){animation-delay:.24s}
+  .slide.active .sec:nth-child(5){animation-delay:.3s}
+  .slide.active .sec:nth-child(6){animation-delay:.36s}
+  .slide.active .sec:nth-child(7){animation-delay:.42s}
+  @keyframes up { to { opacity:1; transform:none; } }
+  .sec b { display:block; font-family: var(--font-display); font-size: 1.35rem; color: var(--volt); }
+  .sec small { color: var(--steel); font-size: 0.78rem; line-height: 1.3; }
+
+  .action-list { list-style: none; margin-top: 1.2rem; max-width: 820px; }
+  .action-list li {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr auto;
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(0.88rem, 1.35vw, 1.02rem);
+    line-height: 1.35;
+  }
+  @media (max-width: 640px) {
+    .action-list li { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+  .owner {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--volt);
+    letter-spacing: 0.04em;
+  }
+  .tl {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    color: var(--steel);
+    white-space: nowrap;
+  }
+  .flags { margin-top: 0.2rem; font-size: 0.72rem; color: var(--warn); font-weight: 600; }
+
+  .rail {
+    display: flex; gap: 0.35rem; flex-wrap: wrap;
+    margin: 1rem 0 0.4rem;
+  }
+  .rail i {
+    width: 28px; height: 8px;
+    background: rgba(14,26,20,0.08);
+    display: inline-block;
+  }
+  .rail i.on { background: var(--volt); }
+  .rail-label {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--steel);
+    margin-right: 0.4rem;
+    align-self: center;
+  }
+
+  .owners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.55rem;
+    margin-top: 1.4rem;
+    max-width: 720px;
+  }
+  .owners-grid div {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 0.7rem;
+    text-align: center;
+  }
+  .owners-grid strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+  .owners-grid span { font-size: 0.75rem; color: var(--steel); }
+
+  .chrome {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 5vw, 3rem);
+    background: linear-gradient(180deg, transparent, rgba(229, 236, 231, 0.94) 38%);
+    font-size: 0.76rem; color: var(--steel);
+  }
+  .dots { display: flex; gap: 0.35rem; }
+  .dots i {
+    width: 8px; height: 8px;
+    background: rgba(14,26,20,0.15);
+    display: inline-block;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  .dots i.on { background: var(--volt); transform: scale(1.25); }
+  .hint { letter-spacing: 0.04em; }
+  @media (max-width: 520px) { .hint { display: none; } }
+</style>
+</head>
+<body>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="deck" id="deck">
+
+    <section class="slide active">
+      <p class="brand">Фабрика будущего</p>
+      <h1>Вольт-<br>линия</h1>
+      <p class="lede">RU MNF Master Plan 2026–2027: разделы, пункты, владельцы и timeline с листа Excel «26-27».</p>
+      <div class="meta">
+        <span><em>85</em> пунктов</span>
+        <span><em>7</em> разделов</span>
+        <span><em>19</em> Cascade · <em>16</em> MoF</span>
+        <span>Лист · 26–27</span>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Карта разделов</p>
+      <h2>Семь линий плана</h2>
+      <p class="lede">Плотность с листа 26–27. Resilience в этом листе строк не имеет.</p>
+      <div class="sections">
+        <div class="sec"><b>08</b><small>Safety &amp; Sustainability</small></div>
+        <div class="sec"><b>03</b><small>Security &amp; Market Safety</small></div>
+        <div class="sec"><b>17</b><small>Quality</small></div>
+        <div class="sec"><b>03</b><small>DIGI &amp; IT</small></div>
+        <div class="sec"><b>28</b><small>Delivery — максимум</small></div>
+        <div class="sec"><b>13</b><small>Cost</small></div>
+        <div class="sec"><b>13</b><small>Morale</small></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Раздел · Safety &amp; Sustainability</p>
+      <h2>Безопасность и устойчивость</h2>
+      <div class="rail"><span class="rail-label">2026</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span class="rail-label">2027</span><i class="on"></i><i class="on"></i><i></i><i></i><span class="rail-label">2028</span><i class="on"></i><i class="on"></i></div>
+      <ul class="action-list">
+        <li><span class="owner">KIS</span><div>Risk Mngnt competence boost: program development and deployment<div class="flags">Cascade · KPI TRI, VSU</div></div><span class="tl">JAN’26 → NOV’26</span></li>
+        <li><span class="owner">KIS</span><div>WAH program progression (platforms, pekolifts, instructions)<div class="flags">Cascade</div></div><span class="tl">JAN’26 → Q2’28</span></li>
+        <li><span class="owner">KIS</span><div>Risk management system development &amp; deployment (Stellar)<div class="flags">MoF</div></div><span class="tl">JAN’26 → OCT’26</span></li>
+        <li><span class="owner">KIS</span><div>ROP: Strategy validation &amp; deployment</div><span class="tl">JAN’26 → Q3’27</span></li>
+        <li><span class="owner">AMI</span><div>Fire protection renewal in Secondary CC and Primary CC</div><span class="tl">JAN’26 → Q2’27</span></li>
+        <li><span class="owner">AMI</span><div>Reverse Logistics risk elimination (new supplier selection)</div><span class="tl">JAN’26 → MAY’26</span></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Разделы · Security · DIGI</p>
+      <h2>Защита и цифра</h2>
+      <ul class="action-list">
+        <li><span class="owner">AMI</span><div>Drone protection installation of main factory assets</div><span class="tl">JAN’26 → Q4’27</span></li>
+        <li><span class="owner">NSM</span><div>Crisis and security incident process, BCPs, audits — program validation<div class="flags">Cascade</div></div><span class="tl">MAR’26 → Q3’28</span></li>
+        <li><span class="owner">NSM</span><div>Security digi upgrade (unsafe behaviors &amp; incidents detection)<div class="flags">MoF</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">SG/MM</span><div>TOP projects: PLM, SFP Kitchen, STELLAR, MDM, Data Catalog…<div class="flags">Cascade · MoF</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">SG</span><div>Business Analysis and Process Catalog Development<div class="flags">Cascade</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">EGE</span><div>Newtone 2.0 — automation of reporting tobacco and FG storage</div><span class="tl">AUG’26 → DEC’26</span></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Раздел · Quality · 17 пунктов</p>
+      <h2>Качество как система</h2>
+      <ul class="action-list">
+        <li><span class="owner">VKO</span><div>QMS: Management review · documents simplification · audits</div><span class="tl">FEB–OCT’26</span></li>
+        <li><span class="owner">VKO/KIS</span><div>BRD for Quality &amp; Safety AI navigator (pilot with Thesis)<div class="flags">MoF</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">VKO</span><div>Process Control fundamentals + risk/control mapping<div class="flags">MoF · SQI/QI/CC</div></div><span class="tl">FEB’26 → MAY’26</span></li>
+        <li><span class="owner">PYA</span><div>Automotive process control: KOHL, WLS, Scanning, DiGi CL<div class="flags">MoF</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">SGU</span><div>EVA platform · CRaRM pilot finalization<div class="flags">MoF</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">AMI</span><div>Project management mastering<div class="flags">Cascade · MoF · OTIF, VSU</div></div><span class="tl">JAN’26 → JUN’26</span></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Раздел · Delivery · 28 пунктов</p>
+      <h2>Самая плотная линия</h2>
+      <div class="rail"><span class="rail-label">Capex</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span class="rail-label">OPEN+</span><i class="on"></i><i class="on"></i><span class="rail-label">Loss</span><i class="on"></i><i class="on"></i><span class="rail-label">Product</span><i class="on"></i><i class="on"></i></div>
+      <ul class="action-list">
+        <li><span class="owner">PY</span><div>LTK / LU34 / DIET / SFP kitchen / readiness SFP &amp; NTD</div><span class="tl">JAN’26 → Q3’27</span></li>
+        <li><span class="owner">AMI</span><div>Atlas (Phase 1, 2 &amp; 3)<div class="flags">Cascade</div></div><span class="tl">JAN’26 → Q2’28</span></li>
+        <li><span class="owner">OAS</span><div>ICDC (mini Primary &amp; Secondary for prototyping)<div class="flags">Cascade · MoF</div></div><span class="tl">JAN’26 → Q3’27</span></li>
+        <li><span class="owner">PY</span><div>OPEN+ Phase 2 Exit Criteria · HERCA pilot<div class="flags">Cascade · MoF · SQDCM</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">PY</span><div>UPDT / PDT Loss Elimination (LGA, OPM, TQM, RCO)</div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">OAS</span><div>NTD Flavors · Product competitiveness · Project CHIL</div><span class="tl">JAN’26 → Q3’28</span></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Раздел · Cost · 13 пунктов</p>
+      <h2>Стоимость и потери</h2>
+      <ul class="action-list">
+        <li><span class="owner">AS</span><div>Monthly Purchase Monitoring &amp; Obsolete Materials analysis</div><span class="tl">JAN’26 → Q3’28</span></li>
+        <li><span class="owner">PY</span><div>PDM &amp; PM Lab · SP Cost Control · demand planning<div class="flags">частично Cascade / MoF</div></div><span class="tl">JAN’26 → Q3’28</span></li>
+        <li><span class="owner">SG</span><div>Cost Deployment model for Izhora Productivity Office<div class="flags">Cascade · $ mio</div></div><span class="tl">JAN’26 → Q3’28</span></li>
+        <li><span class="owner">SG</span><div>LE Pillar revamp · OVT tracker · 89* Materials<div class="flags">Cascade</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">SG</span><div>DIM / Tobacco Waste: Dry Yield, AT Capability, HAT moisture<div class="flags">Cascade</div></div><span class="tl">JAN’26 → DEC’26</span></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Раздел · Morale · 13 пунктов</p>
+      <h2>Люди и организация</h2>
+      <ul class="action-list">
+        <li><span class="owner">MKH</span><div>Employer of Choice — Izhora admin building renovation</div><span class="tl">JAN’26 → Q2’27</span></li>
+        <li><span class="owner">SKU</span><div>«Твой Голос», Pulse, Team Effectiveness · Renaissance 3.0 · YT Program</div><span class="tl">JAN’26 → DEC’26</span></li>
+        <li><span class="owner">PY</span><div>Izhora University design &amp; deployment · Mega Cells assessment</div><span class="tl">JAN’26 → SEPT’26</span></li>
+        <li><span class="owner">MKH</span><div>Design Organisation for MOF (Mofera) · MOF Governance</div><span class="tl">FEB’26 → JUN’26</span></li>
+        <li><span class="owner">SKU</span><div>Izhora University — CHAPTER I · Ecology governance</div><span class="tl">JAN’26 → DEC’26</span></li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Владельцы</p>
+      <h2>Кто ведёт линию</h2>
+      <p class="lede">Топ владельцев по числу пунктов на листе 26–27.</p>
+      <div class="owners-grid">
+        <div><strong>PY</strong><span>22 пункта</span></div>
+        <div><strong>OAS</strong><span>12</span></div>
+        <div><strong>VKO</strong><span>8</span></div>
+        <div><strong>SG</strong><span>7</span></div>
+        <div><strong>KIS</strong><span>6</span></div>
+        <div><strong>AMI</strong><span>6</span></div>
+        <div><strong>SKU</strong><span>5</span></div>
+        <div><strong>PYA</strong><span>3</span></div>
+        <div><strong>EGE</strong><span>3</span></div>
+        <div><strong>MKH</strong><span>3</span></div>
+        <div><strong>NSM</strong><span>2</span></div>
+        <div><strong>SGU</strong><span>2</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <p class="brand">Фабрика будущего</p>
+      <h1>План уже под напряжением</h1>
+      <p class="lede">85 пунктов · timeline 2026 → 2028 · Cascade и MoF размечены. Следующий шаг — выбрать визуальный язык для рабочей презентации.</p>
+      <div class="meta">
+        <span>Лист Excel · 26–27</span>
+        <span>Concept A · Вольт-линия</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="chrome">
+    <span id="counter">1 / 10</span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <span class="hint">← → · ↑ ↓ · Space · Home End</span>
+  </div>
+
+<script>
+(function () {
+  const slides = [...document.querySelectorAll(".slide")];
+  const dots = document.getElementById("dots");
+  const counter = document.getElementById("counter");
+  slides.forEach((_, idx) => {
+    const d = document.createElement("i");
+    if (idx === 0) d.classList.add("on");
+    dots.appendChild(d);
+  });
+  const dotNodes = [...dots.querySelectorAll("i")];
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+    dotNodes.forEach((d, idx) => d.classList.toggle("on", idx === i));
+    counter.textContent = (i + 1) + " / " + slides.length;
+  }
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowRight", "ArrowDown", " "].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "ArrowUp"].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    else if (e.key === "Home") { e.preventDefault(); show(0); }
+    else if (e.key === "End") { e.preventDefault(); show(slides.length - 1); }
+  });
+  let tx = null;
+  window.addEventListener("touchstart", (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+  window.addEventListener("touchend", (e) => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].screenX - tx;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, { passive: true });
+  show(0);
+})();
+</script>
+</body>
+</html>

@@ -1,60 +1,62 @@
-# Presentation mockups — RU MNF Master Plan 2027+
+# Presentation mockups — Фабрика будущего (лист 26–27)
 
-Три self-contained HTML-концепта для one-page презентации по Excel `RU MNF Master Plan 2027+.xlsx`.
+Три self-contained HTML-концепта для one-page презентации по листу **RU MNF Masterplan 26-27** в Excel `RU MNF Master Plan 2027+.xlsx`.
 
-**Открыть в браузере:** [docs/mockups/index.html](mockups/index.html) — chooser со ссылками на A / B / C.
+**Открыть в браузере:** [docs/mockups/index.html](mockups/index.html)
 
-Навигация в макетах: ← → (также ↑ ↓ / Space, Home/End; на C ещё кнопки).
+Навигация: ← → (также ↑ ↓ / Space, Home/End; на C ещё кнопки).
 
----
-
-## A — Стальной чертёж
-
-**Файл:** [mockups/concept-a-steel-blueprint.html](mockups/concept-a-steel-blueprint.html)
-
-**Идея:** Industrial blueprint — сетка, стальной cyan, Unbounded + Manrope + IBM Plex Mono. План как чертёж цеха.
-
-**Когда уместен:** Операционные / engineering reviews, аудитория привыкла к таблицам и кодам владельцев (PY, KIS, VKO).
-
-**Плюсы:** Чёткая иерархия данных (owner → action → KPI); «технический» тон совпадает с manufacturing.  
-**Минусы:** Холоднее для Morale/people-слайдов; меньше narrative-драйва, чем у B.
+Данные: 7 разделов · 85 пунктов · владельцы (PY, OAS, VKO…) · timeline 2026→2028. Фокус только на листе 26–27.
 
 ---
 
-## B — Каскад горизонтов
+## A — Вольт-линия
 
-**Файл:** [mockups/concept-b-horizon-cascade.html](mockups/concept-b-horizon-cascade.html)
+**Файл:** [mockups/concept-a-volt-line.html](mockups/concept-a-volt-line.html)
 
-**Идея:** Story по оси времени 2026→2029. Literata + Onest, forest/teal/amber. Годы как rail на каждом слайде.
+**Идея:** Фабричный HUD с volt-green сканом. Oxanium + Sora. Пункты как токовые линии: owner → action → timeline.
 
-**Когда уместен:** Leadership / strategy session, где важно «откуда каскадим в пустой 2027+».
+**Когда уместен:** Operational / engineering review, где важны коды владельцев и Cascade/MoF.
 
-**Плюсы:** Лучше всего объясняет два листа Excel; сильный сюжетный ход.  
-**Минусы:** Меньше «сканируемости» по всем 8 кластерам сразу; Delivery-детали ужаты в strip.
+**Плюсы:** Максимально «заводская» futuristic-подача; хорошо читаются owners.  
+**Минусы:** Холоднее для Morale; меньше «воздуха», чем у B.
 
 ---
 
-## C — Атлас кластеров
+## B — Аэростекло
 
-**Файл:** [mockups/concept-c-cluster-atlas.html](mockups/concept-c-cluster-atlas.html)
+**Файл:** [mockups/concept-b-aero-glass.html](mockups/concept-b-aero-glass.html)
 
-**Идея:** Пространственная карта 8 KPI-кластеров + density meters. Geologica + IBM Plex Sans, olive/slate/copper.
+**Идея:** Стеклянные модули на мягких орбитах времени. Exo 2 + Outfit, sky/mint/signal.
 
-**Когда уместен:** Steering committee: быстро увидеть densest zones и провалиться в actions.
+**Когда уместен:** Leadership / strategy session по плану 26–27.
 
-**Плюсы:** Лучший обзор структуры; явный сигнал про пустой Resilience и пустые Pillars.  
-**Минусы:** Меньше «hero brand» на внутренних слайдах; timeline-нарратив слабее, чем у B.
+**Плюсы:** Самый презентабельный hero и спокойный ритм слайдов.  
+**Минусы:** Меньше плотности timeline-деталей, чем у C.
+
+---
+
+## C — Хроносетка
+
+**Файл:** [mockups/concept-c-chrono-grid.html](mockups/concept-c-chrono-grid.html)
+
+**Идея:** Время как несущая конструкция. Матрица owner × пункт × веха × timeline + gantt-срез Delivery. Chakra Petch + Albert Sans.
+
+**Когда уместен:** Planning review, синхронизация каскада и дат.
+
+**Плюсы:** Лучше всего показывает реальный Excel-timeline; Delivery читается как полосы.  
+**Минусы:** Меньше brand-драйва на титуле, чем у A/B.
 
 ---
 
 ## Рекомендация
 
-**Стартовать с B (Каскад горизонтов)** для первой leadership-версии: он лучше всего продаёт смысл двух листов (полный 26–27 → каркас 2027+).  
-Для рабочей сессии с владельцами кластеров — **гибрид B→C**: титул/горизонт из B, atlas + density из C.  
-**A** оставить как visual language для drill-down приложений (списки actions с owner/KPI).
+**Стартовать с B (Аэростекло)** для первой leadership-версии «Фабрика будущего»: сильный бренд-титул и прозрачная карта разделов.  
+Для рабочей сессии с датами и владельцами — **C (Хроносетка)** или гибрид **B→C**.  
+**A (Вольт-линия)** — visual language для engineering / owner drill-down.
 
 ## Скриншоты (титульный слайд)
 
-- A: [mockups/media/concept-a-steel-blueprint.png](mockups/media/concept-a-steel-blueprint.png)
-- B: [mockups/media/concept-b-horizon-cascade.png](mockups/media/concept-b-horizon-cascade.png)
-- C: [mockups/media/concept-c-cluster-atlas.png](mockups/media/concept-c-cluster-atlas.png)
+- A: [mockups/media/concept-a-volt-line.png](mockups/media/concept-a-volt-line.png)
+- B: [mockups/media/concept-b-aero-glass.png](mockups/media/concept-b-aero-glass.png)
+- C: [mockups/media/concept-c-chrono-grid.png](mockups/media/concept-c-chrono-grid.png)
