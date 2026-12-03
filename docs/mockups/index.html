@@ -19,7 +19,9 @@
     --c: #0f6e6a;
     --d: #e09a45;
     --e: #2ec4b6;
-    --void: #071018;
+    --f: #4ecdc4;
+    --g: #ff6b3d;
+    --h: #ff7e67;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -49,7 +51,7 @@
     margin-bottom: 10px;
   }
   .lead {
-    max-width: 58ch;
+    max-width: 62ch;
     color: var(--muted);
     font-size: 1.02rem;
     line-height: 1.55;
@@ -62,12 +64,11 @@
     text-transform: uppercase;
     color: var(--muted);
   }
-  .featured {
+  .featured-one {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1fr;
     gap: 18px;
   }
-  @media (max-width: 860px) { .featured { grid-template-columns: 1fr; } }
   .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -92,9 +93,11 @@
     box-shadow: 0 18px 40px rgba(18, 37, 43, 0.08);
   }
   a.card.feature {
-    border-color: rgba(224, 154, 69, 0.35);
-    box-shadow: 0 16px 40px rgba(7, 16, 24, 0.08);
+    border-color: rgba(224, 154, 69, 0.45);
+    box-shadow: 0 16px 40px rgba(7, 16, 24, 0.1);
   }
+  a.card.feature .body { padding: 22px 22px 24px; }
+  a.card.feature h2 { font-size: 1.35rem; }
   .thumb {
     aspect-ratio: 16 / 10;
     border-bottom: 1px solid var(--line);
@@ -104,34 +107,36 @@
   .thumb.a { background: #dfe9e3 url("media/concept-a-volt-line.png") center top / cover no-repeat; }
   .thumb.b { background: #dceaf0 url("media/concept-b-aero-glass.png") center top / cover no-repeat; }
   .thumb.c { background: #e3efed url("media/concept-c-chrono-grid.png") center top / cover no-repeat; }
-  .thumb.d {
+  .thumb.d { background: #071018 url("media/concept-d-galaxy-atlas.png") center top / cover no-repeat; }
+  .thumb.e { background: #061016 url("media/concept-e-spiral-horizon.png") center top / cover no-repeat; }
+  .thumb.f {
     background:
-      radial-gradient(circle at 30% 40%, rgba(46,196,182,.45), transparent 40%),
-      radial-gradient(circle at 70% 30%, rgba(224,154,69,.4), transparent 35%),
-      linear-gradient(160deg, #04070d, #0a1520);
+      radial-gradient(circle at 50% 50%, rgba(78,205,196,.35), transparent 45%),
+      linear-gradient(160deg, #05080c, #0a1218);
   }
-  .thumb.d::after {
-    content: "Галактический атлас";
+  .thumb.f::after, .thumb.g::after, .thumb.h::after {
     position: absolute; left: 16px; bottom: 14px;
     font-family: "Chakra Petch", sans-serif;
     font-size: 0.85rem; color: #e8f0f4; letter-spacing: 0.04em;
   }
-  .thumb.d.has-shot { background: #071018 url("media/concept-d-galaxy-atlas.png") center top / cover no-repeat; }
-  .thumb.d.has-shot::after { display: none; }
-  .thumb.e {
+  .thumb.f::after { content: "Астролябия"; }
+  .thumb.g {
     background:
-      radial-gradient(circle at 60% 40%, rgba(240,180,41,.35), transparent 40%),
-      radial-gradient(circle at 25% 60%, rgba(110,193,255,.35), transparent 40%),
-      linear-gradient(180deg, #061016, #0a1a22);
+      radial-gradient(ellipse at 50% 100%, rgba(255,107,61,.4), transparent 50%),
+      linear-gradient(180deg, #07050a, #120a08);
   }
-  .thumb.e::after {
-    content: "Спиральный горизонт";
-    position: absolute; left: 16px; bottom: 14px;
-    font-family: "Chakra Petch", sans-serif;
-    font-size: 0.85rem; color: #eef6f8; letter-spacing: 0.04em;
+  .thumb.g::after { content: "Звёздный коридор"; }
+  .thumb.h {
+    background:
+      radial-gradient(circle at 30% 40%, rgba(61,214,195,.4), transparent 40%),
+      radial-gradient(circle at 70% 30%, rgba(255,126,103,.35), transparent 40%),
+      linear-gradient(160deg, #06141a, #0a1c22);
   }
-  .thumb.e.has-shot { background: #061016 url("media/concept-e-spiral-horizon.png") center top / cover no-repeat; }
-  .thumb.e.has-shot::after { display: none; }
+  .thumb.h::after { content: "Рой туманностей"; }
+  .thumb.f.has-shot { background: #05080c url("media/concept-f-star-chart.png") center top / cover no-repeat; }
+  .thumb.g.has-shot { background: #07050a url("media/concept-g-starlane.png") center top / cover no-repeat; }
+  .thumb.h.has-shot { background: #06141a url("media/concept-h-nebula-swarm.png") center top / cover no-repeat; }
+  .thumb.f.has-shot::after, .thumb.g.has-shot::after, .thumb.h.has-shot::after { display: none; }
   .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .tag {
     display: inline-block;
@@ -149,6 +154,9 @@
   .tag.c { background: var(--c); }
   .tag.d { background: var(--d); color: #1a1208; }
   .tag.e { background: var(--e); color: #04201c; }
+  .tag.f { background: var(--f); color: #04201c; }
+  .tag.g { background: var(--g); }
+  .tag.h { background: var(--h); color: #2a0e0a; }
   h2 {
     font-family: "Chakra Petch", sans-serif;
     font-size: 1.08rem;
@@ -171,6 +179,9 @@
   .cta.c { color: var(--c); }
   .cta.d { color: #b87420; }
   .cta.e { color: #1a9b8e; }
+  .cta.f { color: #1a9b8e; }
+  .cta.g { color: #d4552a; }
+  .cta.h { color: #d45a48; }
   footer {
     margin-top: 28px;
     color: var(--muted);
@@ -184,75 +195,109 @@
   <div class="wrap">
     <header>
       <div class="eyebrow">Фабрика будущего · лист Excel 26–27</div>
-      <h1>Новое направление: космос плана</h1>
-      <p class="lead">Раздел = галактика, пункт = планета, owners и timeline — орбиты и траектории. Ниже — D/E (новый запрос) и прежние A/B/C. Навигация: ← →.</p>
+      <h1>Космос плана: D выбран · новые варианты F/G/H</h1>
+      <p class="lead">Раздел = галактика, пункт = планета. <strong>D (Галактический атлас)</strong> — зафиксированный фаворит. Ниже — три новых космических варианта + E и прежние A/B/C. Навигация в макетах: ← →.</p>
     </header>
 
-    <div class="section-label">Главные · планеты и галактики</div>
-    <div class="featured">
+    <div class="section-label">Фаворит · locked</div>
+    <div class="featured-one">
       <a class="card feature" href="concept-d-galaxy-atlas.html">
-        <div class="thumb d" id="thumb-d" role="img" aria-label="Превью Concept D"></div>
+        <div class="thumb d" role="img" aria-label="Превью Concept D"></div>
         <div class="body">
-          <span class="tag d">Concept D · NEW</span>
+          <span class="tag d">Concept D · выбран</span>
           <h2>Галактический атлас</h2>
-          <p>7 галактик-разделов, 85 планет-пунктов на орбитах 2026→2028. Цвет = owner, размер = Cascade/MoF. Unbounded + Figtree, deep space без purple-slop.</p>
+          <p>Орбиты 2026→2028, цвет = owner, размер = Cascade/MoF. Unbounded + Figtree. Основной макет для публикации.</p>
           <span class="cta d">Открыть D →</span>
         </div>
       </a>
+    </div>
 
-      <a class="card feature" href="concept-e-spiral-horizon.html">
-        <div class="thumb e" id="thumb-e" role="img" aria-label="Превью Concept E"></div>
+    <div class="section-label">Новые галактические варианты</div>
+    <div class="grid">
+      <a class="card" href="concept-f-star-chart.html">
+        <div class="thumb f" id="thumb-f" role="img" aria-label="Превью Concept F"></div>
         <div class="body">
-          <span class="tag e">Concept E · NEW</span>
+          <span class="tag f">Concept F</span>
+          <h2>Астролябия созвездий</h2>
+          <p>Карта неба: созвездия-разделы, линии owner, радиус = год. Space Grotesk + IBM Plex Sans.</p>
+          <span class="cta f">Открыть F →</span>
+        </div>
+      </a>
+      <a class="card" href="concept-g-starlane.html">
+        <div class="thumb g" id="thumb-g" role="img" aria-label="Превью Concept G"></div>
+        <div class="body">
+          <span class="tag g">Concept G</span>
+          <h2>Звёздный коридор</h2>
+          <p>Warp-трасса: галактики как шлюзы, годы как кольца, планеты в перспективе. Archivo + Karla.</p>
+          <span class="cta g">Открыть G →</span>
+        </div>
+      </a>
+      <a class="card" href="concept-h-nebula-swarm.html">
+        <div class="thumb h" id="thumb-h" role="img" aria-label="Превью Concept H"></div>
+        <div class="body">
+          <span class="tag h">Concept H</span>
+          <h2>Рой туманностей</h2>
+          <p>Мягкие облака-разделы, дрейф планет, X ≈ год. Sora + Work Sans.</p>
+          <span class="cta h">Открыть H →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label">Также космос · E</div>
+    <div class="grid">
+      <a class="card" href="concept-e-spiral-horizon.html">
+        <div class="thumb e" role="img" aria-label="Превью Concept E"></div>
+        <div class="body">
+          <span class="tag e">Concept E</span>
           <h2>Спиральный горизонт</h2>
-          <p>Год как рукав спирали: пункты вспыхивают вдоль 2026→2028. Syne + Instrument Sans, aurora/copper.</p>
+          <p>Год как рукав спирали. Syne + Instrument Sans.</p>
           <span class="cta e">Открыть E →</span>
         </div>
       </a>
     </div>
 
-    <div class="section-label">Ранее · Фабрика будущего A/B/C</div>
+    <div class="section-label">Ранее · A/B/C</div>
     <div class="grid">
       <a class="card" href="concept-a-volt-line.html">
         <div class="thumb a" role="img" aria-label="Превью Concept A"></div>
         <div class="body">
           <span class="tag a">Concept A</span>
           <h2>Вольт-линия</h2>
-          <p>Сканирующий конвейер, volt-green, Oxanium + Sora. Пункты как токовые линии с owner и датами.</p>
+          <p>Фабричный HUD, volt-green, токовые линии owner → action.</p>
           <span class="cta a">Открыть A →</span>
         </div>
       </a>
-
       <a class="card" href="concept-b-aero-glass.html">
         <div class="thumb b" role="img" aria-label="Превью Concept B"></div>
         <div class="body">
           <span class="tag b">Concept B</span>
           <h2>Аэростекло</h2>
-          <p>Прозрачные модули на орбитах timeline. Exo 2 + Outfit — для leadership-сессии.</p>
+          <p>Стеклянные модули на мягких орбитах timeline.</p>
           <span class="cta b">Открыть B →</span>
         </div>
       </a>
-
       <a class="card" href="concept-c-chrono-grid.html">
         <div class="thumb c" role="img" aria-label="Превью Concept C"></div>
         <div class="body">
           <span class="tag c">Concept C</span>
           <h2>Хроносетка</h2>
-          <p>Время как несущая конструкция: матрица owner × пункт × timeline. Chakra Petch + Albert Sans.</p>
+          <p>Матрица owner × пункт × timeline.</p>
           <span class="cta c">Открыть C →</span>
         </div>
       </a>
     </div>
 
     <footer>
-      Сравнение концептов: <a href="../presentation-mockups.md">presentation-mockups.md</a> · источник: лист 26–27 в <code>RU MNF Master Plan 2027+.xlsx</code>
+      Сравнение: <a href="../presentation-mockups.md">presentation-mockups.md</a> · источник: лист 26–27 в <code>RU MNF Master Plan 2027+.xlsx</code>
     </footer>
   </div>
   <script>
-    // Promote thumbs to screenshots when files exist (local/repo)
-    ["d","e"].forEach((k) => {
+    [
+      ["f","media/concept-f-star-chart.png"],
+      ["g","media/concept-g-starlane.png"],
+      ["h","media/concept-h-nebula-swarm.png"]
+    ].forEach(([k, file]) => {
       const img = new Image();
-      const file = k === "d" ? "media/concept-d-galaxy-atlas.png" : "media/concept-e-spiral-horizon.png";
       img.onload = () => document.getElementById("thumb-" + k)?.classList.add("has-shot");
       img.src = file;
     });
