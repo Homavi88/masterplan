@@ -26,6 +26,8 @@
     --j: #5eead4;
     --k: #e8b84a;
     --l: #2ec4b6;
+    --m: #f0b429;
+    --n: #2dd4bf;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -195,6 +197,29 @@
   .thumb.l.has-shot { background: #03060c url("media/concept-l-planet-flight.png") center top / cover no-repeat; }
   .thumb.l.has-shot::after { display: none; }
 
+  .thumb.m {
+    background:
+      radial-gradient(ellipse at 48% 50%, rgba(240,180,41,.45), transparent 42%),
+      radial-gradient(circle at 30% 40%, rgba(61,207,182,.28), transparent 45%),
+      linear-gradient(160deg, #02050a, #07141c);
+  }
+  .thumb.n {
+    background:
+      radial-gradient(ellipse at 35% 50%, rgba(45,212,191,.4), transparent 42%),
+      radial-gradient(circle at 70% 35%, rgba(251,191,36,.25), transparent 40%),
+      linear-gradient(160deg, #03070e, #0a1622);
+  }
+  .thumb.m::after, .thumb.n::after {
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.85rem; color: #e8f0f4; letter-spacing: 0.04em;
+  }
+  .thumb.m::after { content: "Орбитальный рейс"; }
+  .thumb.n::after { content: "Навигационная карта"; }
+  .thumb.m.has-shot { background: #02050a url("media/concept-m-orbital-run.png") center top / cover no-repeat; }
+  .thumb.n.has-shot { background: #03070e url("media/concept-n-nav-chart.png") center top / cover no-repeat; }
+  .thumb.m.has-shot::after, .thumb.n.has-shot::after { display: none; }
+
   .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .tag {
     display: inline-block;
@@ -219,6 +244,8 @@
   .tag.j { background: var(--j); color: #04201c; }
   .tag.k { background: var(--k); color: #1a1208; }
   .tag.l { background: var(--l); color: #04201c; }
+  .tag.m { background: var(--m); color: #1a1208; }
+  .tag.n { background: var(--n); color: #04201c; }
   h2 {
     font-family: "Chakra Petch", sans-serif;
     font-size: 1.08rem;
@@ -248,6 +275,8 @@
   .cta.j { color: #1a9b8e; }
   .cta.k { color: #b87420; }
   .cta.l { color: #1a9b8e; }
+  .cta.m { color: #b87420; }
+  .cta.n { color: #1a9b8e; }
   footer {
     margin-top: 28px;
     color: var(--muted);
@@ -262,15 +291,37 @@
     <header>
       <div class="eyebrow">Фабрика будущего · лист Excel 26–27</div>
       <h1>Интерактив: планета = раздел</h1>
-      <p class="lead"><strong>D</strong> — locked атлас. <strong>L</strong> — новая модель: планеты на спирали + полётный план (Gantt) внутри раздела. I / J / K — навигация планета=раздел. Клик · Esc · ← →.</p>
+      <p class="lead"><strong>D</strong> — locked атлас. <strong>L</strong> — планеты + полётный план. <strong>M / N</strong> — уточнения L (dive · фильтры). I / J / K — планета=раздел. Клик · Esc · ← →.</p>
     </header>
 
-    <div class="section-label">Новое · планета + полётный план</div>
+    <div class="section-label">Уточнения L · M / N</div>
+    <div class="grid">
+      <a class="card feature" href="concept-m-orbital-run.html">
+        <div class="thumb m" id="thumb-m" role="img" aria-label="Превью Concept M"></div>
+        <div class="body">
+          <span class="tag m">Concept M · NEW</span>
+          <h2>Орбитальный рейс</h2>
+          <p>Dive/zoom в планету → Gantt с группировкой по вехам и прогресс-заливкой по Excel. Syne + Manrope.</p>
+          <span class="cta m">Открыть M →</span>
+        </div>
+      </a>
+      <a class="card feature" href="concept-n-nav-chart.html">
+        <div class="thumb n" id="thumb-n" role="img" aria-label="Превью Concept N"></div>
+        <div class="body">
+          <span class="tag n">Concept N · NEW</span>
+          <h2>Навигационная карта</h2>
+          <p>Галактика на фоне; раздел — dock с фильтрами owner/status + Excel Gantt. Space Grotesk + IBM Plex Sans.</p>
+          <span class="cta n">Открыть N →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="section-label">База · планета + полётный план</div>
     <div class="featured-one">
       <a class="card feature" href="concept-l-planet-flight.html">
         <div class="thumb l" id="thumb-l" role="img" aria-label="Превью Concept L"></div>
         <div class="body">
-          <span class="tag l">Concept L · NEW</span>
+          <span class="tag l">Concept L</span>
           <h2>Планетарный полётный план</h2>
           <p>Спиральная галактика с планетами-разделами. Клик — flight plan: пункты · Gantt 2026–2028 · KPI. Oxanium + Sora.</p>
           <span class="cta l">Открыть L →</span>
@@ -409,7 +460,9 @@
       ["i","media/concept-i-planetarium.png"],
       ["j","media/concept-j-living-galaxy.png"],
       ["k","media/concept-k-milky-arm.png"],
-      ["l","media/concept-l-planet-flight.png"]
+      ["l","media/concept-l-planet-flight.png"],
+      ["m","media/concept-m-orbital-run.png"],
+      ["n","media/concept-n-nav-chart.png"]
     ].forEach(([k, file]) => {
       const img = new Image();
       img.onload = () => document.getElementById("thumb-" + k)?.classList.add("has-shot");

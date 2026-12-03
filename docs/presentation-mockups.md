@@ -23,7 +23,27 @@ Self-contained HTML-концепты для презентации по лист
 
 ---
 
-## Новое · планета + полётный план (L)
+## Уточнения L · M / N
+
+### M — Орбитальный рейс
+
+**Файл:** [mockups/concept-m-orbital-run.html](mockups/concept-m-orbital-run.html)
+
+**Идея:** Syne + Manrope. Та же спираль + планеты=разделы. Dive/zoom в планету → полётный план с **группировкой по вехам** и **прогресс-заливкой** баров по Excel (done→active).
+
+**Управление:** клик · Esc · ← →.
+
+### N — Навигационная карта
+
+**Файл:** [mockups/concept-n-nav-chart.html](mockups/concept-n-nav-chart.html)
+
+**Идея:** Space Grotesk + IBM Plex Sans. Галактика остаётся на фоне (HUD-кольца); раздел открывается **dock**-панелью с фильтрами status/owner + Excel Gantt/KPI.
+
+**Управление:** клик · Esc · ← → · фильтры.
+
+---
+
+## База · планета + полётный план (L)
 
 ### L — Планетарный полётный план
 
@@ -118,14 +138,17 @@ Self-contained HTML-концепты для презентации по лист
 ## Рекомендация
 
 **D** — зафиксированный фаворит-атлас.  
-**L** — планеты на спирали + flight-plan Gantt внутри раздела (новый референсный макет).  
-**I / J / K** — интерактив «планета = раздел» в полной галактической сцене.  
+**L** — планеты на спирали + flight-plan Gantt.  
+**M / N** — уточнения L (dive+вехи / dock+фильтры).  
+**I / J / K** — интерактив «планета = раздел».  
 F / G / H / E — запасные космические. A/B/C — некосмический тон.
 
 ## Скриншоты (титульный слайд)
 
 - D: [mockups/media/concept-d-galaxy-atlas.png](mockups/media/concept-d-galaxy-atlas.png)
 - L: [mockups/media/concept-l-planet-flight.png](mockups/media/concept-l-planet-flight.png) · detail: [mockups/media/concept-l-planet-flight-detail.png](mockups/media/concept-l-planet-flight-detail.png)
+- M: [mockups/media/concept-m-orbital-run.png](mockups/media/concept-m-orbital-run.png) · detail: [mockups/media/concept-m-orbital-run-detail.png](mockups/media/concept-m-orbital-run-detail.png)
+- N: [mockups/media/concept-n-nav-chart.png](mockups/media/concept-n-nav-chart.png) · detail: [mockups/media/concept-n-nav-chart-detail.png](mockups/media/concept-n-nav-chart-detail.png)
 - I: [mockups/media/concept-i-planetarium.png](mockups/media/concept-i-planetarium.png)
 - J: [mockups/media/concept-j-living-galaxy.png](mockups/media/concept-j-living-galaxy.png)
 - K: [mockups/media/concept-k-milky-arm.png](mockups/media/concept-k-milky-arm.png)
