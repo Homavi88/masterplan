@@ -20,6 +20,37 @@ Self-contained HTML-концепты для презентации по лист
 
 **Статус:** выбран пользователем как основной макет. Не менять без явного запроса.
 
+
+---
+
+## Интерактив · планета = раздел (I / J)
+
+Новая модель навигации: на обзоре **планета = раздел (KPI cluster)**; клик открывает раздел — пункты как луны / список с owners и timeline. Анимация планет — главный акцент.
+
+### I — Планетарий
+
+**Файл:** [mockups/concept-i-planetarium.html](mockups/concept-i-planetarium.html)
+
+**Идея:** Unbounded + Outfit. Полная сцена галактики: туманности, звёздная пыль, созвездия, скопления, астероидные пояса + 7 планет-разделов на живых орбитах. Клик → луны-пункты + список.
+
+**Управление:** клик · Esc · ← →.
+
+### J — Живая галактика
+
+**Файл:** [mockups/concept-j-living-galaxy.html](mockups/concept-j-living-galaxy.html)
+
+**Идея:** Canvas 2D. Nebulae, dust clouds, constellations, asteroid belts, star clusters вокруг эллиптических орбит планет-разделов. Zoom камеры + панель пунктов.
+
+**Управление:** клик · Esc · ← →.
+
+### K — Млечный рукав
+
+**Файл:** [mockups/concept-k-milky-arm.html](mockups/concept-k-milky-arm.html)
+
+**Идея:** Syne + Figtree. Спиральная галактика (рукава пыли + ядро); планеты сидят на рукаве = разделы. Клик → нижняя панель пунктов.
+
+**Управление:** клик · Esc · ← →.
+
 ---
 
 ## Новые галактические варианты (F / G / H)
@@ -74,13 +105,16 @@ Self-contained HTML-концепты для презентации по лист
 
 ## Рекомендация
 
-**Публиковать / показывать D.**  
-F / G / H — варианты на выбор, если нужен другой космический тон.  
-E — запасной космический. A/B/C — некосмический тон.
+**D** — зафиксированный фаворит-атлас.  
+**I / J / K** — интерактив «планета = раздел» в полной галактической сцене (рекомендуем показать вместе с D).  
+F / G / H / E — запасные космические. A/B/C — некосмический тон.
 
 ## Скриншоты (титульный слайд)
 
 - D: [mockups/media/concept-d-galaxy-atlas.png](mockups/media/concept-d-galaxy-atlas.png)
+- I: [mockups/media/concept-i-planetarium.png](mockups/media/concept-i-planetarium.png)
+- J: [mockups/media/concept-j-living-galaxy.png](mockups/media/concept-j-living-galaxy.png)
+- K: [mockups/media/concept-k-milky-arm.png](mockups/media/concept-k-milky-arm.png)
 - F: [mockups/media/concept-f-star-chart.png](mockups/media/concept-f-star-chart.png)
 - G: [mockups/media/concept-g-starlane.png](mockups/media/concept-g-starlane.png)
 - H: [mockups/media/concept-h-nebula-swarm.png](mockups/media/concept-h-nebula-swarm.png)
