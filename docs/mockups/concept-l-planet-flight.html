@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept L — Планетарный полётный план · Фабрика будущего</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --void:#03060c; --ink:#eef4f8; --muted:#8a9bab;
+  --teal:#2ec4b6; --amber:#e8b84a; --ice:#7ec8e3; --ember:#ff6b4a; --lime:#a3e635; --rose:#f2a07b; --violet:#9b8cff;
+  --panel:rgba(6,10,18,.88); --line:rgba(126,200,227,.16);
+  --done:#5dce7a; --active:#e8b84a; --planned:#5b7c8f;
+  --font-d:"Oxanium",sans-serif; --font-b:"Sora",sans-serif;
+  --left:300px; --right:220px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font-b);color:var(--ink);background:var(--void)}
+#cv{position:fixed;inset:0;z-index:1;width:100%;height:100%}
+
+.galaxy-ui{position:relative;z-index:3;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;pointer-events:none;transition:opacity .45s ease,filter .45s ease}
+.galaxy-ui *{pointer-events:auto}
+.galaxy-ui.dim{opacity:0;filter:blur(10px);pointer-events:none}
+.top{padding:1.15rem clamp(1rem,4vw,2.6rem);display:flex;justify-content:space-between;gap:1.2rem;align-items:flex-start}
+.brand{font-family:var(--font-d);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:700}
+h1{font-family:var(--font-d);font-weight:800;font-size:clamp(1.55rem,3.8vw,2.55rem);letter-spacing:-.02em;margin-top:.25rem;line-height:1.05}
+h1 em{font-style:normal;color:var(--amber)}
+.lede{color:var(--muted);font-size:.9rem;max-width:34ch;text-align:right;line-height:1.5}
+.foot{padding:.75rem clamp(1rem,4vw,2.6rem);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.8rem}
+.pill{border:1px solid rgba(46,196,182,.35);border-radius:999px;padding:.28rem .75rem;background:rgba(6,12,20,.45);backdrop-filter:blur(8px)}
+.hint{opacity:.85}
+
+/* Flight plan */
+.flight{
+  position:fixed;inset:0;z-index:20;
+  display:grid;grid-template-rows:auto 1fr;
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(46,196,182,.12), transparent 55%),
+    radial-gradient(700px 380px at 100% 0%, rgba(232,184,74,.1), transparent 50%),
+    linear-gradient(180deg,#050910 0%,#071018 50%,#05080f 100%);
+  transform:translateY(104%);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  opacity:0;
+}
+.flight.open{transform:none;opacity:1}
+.flight-head{
+  display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;
+  padding:1rem clamp(1rem,3vw,1.8rem) .85rem;
+  border-bottom:1px solid var(--line);
+  background:rgba(4,8,14,.55);backdrop-filter:blur(12px);
+}
+.back{
+  font-family:var(--font-d);font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  color:var(--teal);background:transparent;border:1px solid rgba(46,196,182,.4);
+  border-radius:999px;padding:.45rem .95rem;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.back:hover{background:rgba(46,196,182,.12);border-color:rgba(46,196,182,.7);transform:translateX(-2px)}
+.flight-title{margin-top:.55rem}
+.flight-title .eyebrow{font-family:var(--font-d);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber)}
+.flight-title h2{font-family:var(--font-d);font-size:clamp(1.25rem,2.6vw,1.85rem);font-weight:800;margin-top:.2rem}
+.flight-meta{color:var(--muted);font-size:.82rem;margin-top:.25rem}
+.legend{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:flex-end;align-items:center}
+.lg{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;color:var(--muted)}
+.lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.lg i.done{background:var(--done)}
+.lg i.active{background:var(--active)}
+.lg i.planned{background:var(--planned)}
+.lg i.ms{background:#fff;box-shadow:0 0 0 2px rgba(232,184,74,.8)}
+
+.flight-body{
+  display:grid;
+  grid-template-columns:var(--left) minmax(0,1fr) var(--right);
+  min-height:0; height:100%;
+}
+@media (max-width:1100px){
+  :root{--left:240px;--right:180px}
+}
+@media (max-width:860px){
+  .flight-body{grid-template-columns:1fr; grid-template-rows:auto 1fr auto}
+  :root{--left:100%;--right:100%}
+  .kpi-col{max-height:28vh}
+}
+
+.col-head{
+  position:sticky;top:0;z-index:2;
+  padding:.65rem .9rem;
+  font-family:var(--font-d);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal);background:rgba(5,9,16,.92);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(8px);
+}
+.actions-col,.kpi-col{
+  border-right:1px solid var(--line);
+  overflow:auto; min-height:0;
+  background:rgba(4,8,14,.35);
+}
+.kpi-col{border-right:none;border-left:1px solid var(--line)}
+.gantt-col{display:grid;grid-template-rows:auto 1fr;min-width:0;min-height:0;overflow:hidden}
+
+.years{
+  display:grid;grid-template-columns:repeat(36,1fr);
+  padding:.55rem .4rem .35rem; gap:0;
+  border-bottom:1px solid var(--line);
+  background:rgba(5,9,16,.9);
+  font-family:var(--font-d);font-size:.62rem;letter-spacing:.04em;color:var(--muted);
+  overflow:hidden;
+}
+.years .y{
+  grid-column:span 12; text-align:center; color:var(--ink); font-weight:700; font-size:.72rem;
+  border-left:1px solid rgba(126,200,227,.12);
+  padding-bottom:.15rem;
+}
+.years .y:first-child{border-left:none}
+.years .q-row{display:contents}
+.years .q{grid-column:span 3; text-align:center; opacity:.75; border-left:1px solid rgba(126,200,227,.08); padding-top:.1rem}
+.gantt-scroll{overflow:auto; min-height:0; position:relative}
+.gantt-rows,.action-rows,.kpi-rows{display:flex;flex-direction:column}
+.row{
+  height:64px; display:grid; align-content:center;
+  border-bottom:1px solid rgba(255,255,255,.045);
+  padding:.3rem .75rem;
+  transition:background .2s;
+  overflow:hidden;
+}
+.row:hover,.row.hi{background:rgba(46,196,182,.06)}
+.action-rows .row{cursor:default}
+.a-top{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.owner{font-family:var(--font-d);font-weight:700;font-size:.68rem;color:var(--amber)}
+.flag{font-size:.55rem;font-weight:700;padding:.08rem .28rem;border-radius:3px;background:rgba(46,196,182,.18);color:var(--teal)}
+.flag.m{background:rgba(232,184,74,.18);color:var(--amber)}
+.st-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.st-dot.done{background:var(--done);box-shadow:0 0 8px rgba(93,206,122,.5)}
+.st-dot.active{background:var(--active);box-shadow:0 0 8px rgba(232,184,74,.45)}
+.st-dot.planned{background:var(--planned)}
+.a-title{
+  font-size:.76rem;line-height:1.3;margin-top:.12rem;color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.a-mile{font-size:.62rem;color:var(--muted);margin-top:.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.gantt-row{
+  height:64px; position:relative;
+  border-bottom:1px solid rgba(255,255,255,.045);
+  display:grid; align-items:center;
+}
+.gantt-row::before{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent calc(100%/36 - 1px),
+    rgba(126,200,227,.05) calc(100%/36 - 1px), rgba(126,200,227,.05) calc(100%/36)
+  );
+  pointer-events:none;
+}
+.gantt-row .year-band{
+  position:absolute; top:0; bottom:0; width:calc(100%/3);
+  pointer-events:none;
+}
+.gantt-row .year-band.b1{left:33.333%; background:rgba(46,196,182,.03)}
+.gantt-row .year-band.b2{left:66.666%; background:rgba(232,184,74,.03)}
+.bar{
+  position:absolute; height:14px; border-radius:999px;
+  top:50%; transform:translateY(-50%);
+  box-shadow:0 0 16px rgba(46,196,182,.18);
+  overflow:visible;
+}
+.bar.done{background:linear-gradient(90deg,rgba(93,206,122,.85),rgba(46,196,182,.75))}
+.bar.active{background:linear-gradient(90deg,rgba(232,184,74,.9),rgba(255,107,74,.65))}
+.bar.planned{background:linear-gradient(90deg,rgba(91,124,143,.75),rgba(126,200,227,.45))}
+.bar::after{
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 55%);
+  pointer-events:none;
+}
+.ms{
+  position:absolute; top:50%; width:9px; height:9px;
+  border-radius:50%; background:#fff; border:2px solid var(--amber);
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 10px rgba(232,184,74,.7);
+  z-index:2;
+}
+.ms.pulse{animation:msp 1.8s ease-in-out infinite}
+@keyframes msp{0%,100%{box-shadow:0 0 6px rgba(232,184,74,.5)}50%{box-shadow:0 0 14px rgba(232,184,74,.95)}}
+
+.kpi-rows .row{height:64px}
+.kpi-val{font-family:var(--font-d);font-weight:700;font-size:.82rem;color:var(--ice);line-height:1.3;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kpi-empty{color:var(--muted);font-size:.72rem;opacity:.55}
+.now-line{
+  position:absolute; top:0; bottom:0; width:2px;
+  background:linear-gradient(180deg,transparent,var(--teal),transparent);
+  box-shadow:0 0 12px rgba(46,196,182,.6);
+  z-index:3; pointer-events:none;
+}
+
+.empty-note{padding:2rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+
+<div class="galaxy-ui" id="galaxyUi">
+  <header class="top">
+    <div>
+      <div class="brand">Фабрика будущего · Concept L</div>
+      <h1>Планетарный <em>полётный план</em></h1>
+    </div>
+    <p class="lede">Спиральная галактика: планеты = разделы. Клик — войти в полётный план раздела (пункты · Gantt 2026–2028 · KPI).</p>
+  </header>
+  <div></div>
+  <footer class="foot">
+    <span class="pill" id="mode">спираль · 7 разделов · 85 пунктов</span>
+    <span class="hint">Клик по планете · Esc · ← →</span>
+  </footer>
+</div>
+
+<section class="flight" id="flight" aria-hidden="true">
+  <header class="flight-head">
+    <div>
+      <button class="back" id="back" type="button">← К галактике</button>
+      <div class="flight-title">
+        <div class="eyebrow">Полётный план раздела</div>
+        <h2 id="ftitle">—</h2>
+        <div class="flight-meta" id="fmeta"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="lg"><i class="done"></i> выполнено</span>
+      <span class="lg"><i class="active"></i> в работе</span>
+      <span class="lg"><i class="planned"></i> план</span>
+      <span class="lg"><i class="ms"></i> веха</span>
+    </div>
+  </header>
+  <div class="flight-body">
+    <aside class="actions-col">
+      <div class="col-head">Пункты</div>
+      <div class="action-rows" id="actionRows"></div>
+    </aside>
+    <div class="gantt-col">
+      <div class="years" id="years">
+        <div class="y" style="grid-column:1 / span 12">2026</div>
+        <div class="y" style="grid-column:13 / span 12">2027</div>
+        <div class="y" style="grid-column:25 / span 12">2028</div>
+        <div class="q" style="grid-column:1 / span 3">Q1</div>
+        <div class="q" style="grid-column:4 / span 3">Q2</div>
+        <div class="q" style="grid-column:7 / span 3">Q3</div>
+        <div class="q" style="grid-column:10 / span 3">Q4</div>
+        <div class="q" style="grid-column:13 / span 3">Q1</div>
+        <div class="q" style="grid-column:16 / span 3">Q2</div>
+        <div class="q" style="grid-column:19 / span 3">Q3</div>
+        <div class="q" style="grid-column:22 / span 3">Q4</div>
+        <div class="q" style="grid-column:25 / span 3">Q1</div>
+        <div class="q" style="grid-column:28 / span 3">Q2</div>
+        <div class="q" style="grid-column:31 / span 3">Q3</div>
+        <div class="q" style="grid-column:34 / span 3">Q4</div>
+      </div>
+      <div class="gantt-scroll" id="ganttScroll">
+        <div class="gantt-rows" id="ganttRows"></div>
+      </div>
+    </div>
+    <aside class="kpi-col">
+      <div class="col-head">KPI / outcome</div>
+      <div class="kpi-rows" id="kpiRows"></div>
+    </aside>
+  </div>
+</section>
+
+<script>
+const DATA = {"sections":[{"name":"Safety & Sustainability","n":8,"owners":[["KIS",6],["AMI",2]],"actions":[{"m":"Risk management","a":"Risk Mngnt competence boost: program development and deployment","o":"KIS","c":"PYA / AMI","k":"TRI, VSU","cas":true,"mof":false,"m0":0,"m1":11,"pts":[0,3,6,9,10],"st":"active"},{"m":"","a":"NTD safety mngnt","o":"KIS","c":"AMI / OAS \\ VKO","k":"TRI","cas":false,"mof":false,"m0":0,"m1":9,"pts":[2],"st":"active"},{"m":"","a":"WAH program progression (platforms, pekolifts, instructions)","o":"KIS","c":"AMI / PYA","k":"TRI","cas":true,"mof":false,"m0":0,"m1":30,"pts":[0,3,6,9,12,15,18,21],"st":"active"},{"m":"Contractor's safety","a":"Contractors safety (stds / framework revision and deployment)","o":"KIS","c":"AMI / APU","k":"TRI","cas":false,"mof":false,"m0":0,"m1":10,"pts":[2],"st":"active"},{"m":"Tools / Systems","a":"Risk management system development & deployment (Stellar)","o":"KIS","c":"SGU","k":"project KPIs achievement","cas":false,"mof":true,"m0":0,"m1":10,"pts":[0,3,6,9],"st":"active"},{"m":"ENV","a":"ROP: Strategy validation & deployment","o":"KIS","c":"Procurement, Sch, EA, Finance","k":"Cost","cas":false,"mof":false,"m0":0,"m1":21,"pts":[0,3,6,9,12,15,18],"st":"active"},{"m":"Compliance","a":"Fire protection renuwal in Secondary CC and Primary CC","o":"AMI","c":"Salomatin","k":"","cas":false,"mof":false,"m0":0,"m1":18,"pts":[0,3,6,9,12,15],"st":"active"},{"m":"","a":"Reverse Logistics risk elimination project (new supplier selection)","o":"AMI","c":"Bogdanivich","k":"","cas":false,"mof":false,"m0":0,"m1":5,"pts":[0,3,4],"st":"active"}]},{"name":"Security & Market Safety","n":3,"owners":[["NSM",2],["AMI",1]],"actions":[{"m":"BCP","a":"Drone protection installation of main factory assets","o":"AMI","c":"Smoryakova / Salomatin / Sheshunova","k":"% completion","cas":false,"mof":false,"m0":0,"m1":24,"pts":[0,3,6,9,12,15,18,21],"st":"active"},{"m":"BCP","a":"Crisis and security incident  process, BCPs, audits - program validation","o":"NSM","c":"Salomatin / Sheshunova","k":"% completion","cas":true,"mof":false,"m0":2,"m1":36,"pts":[2,12,15,18,21,24,27,30],"st":"planned"},{"m":"S&MS and Sustainability","a":"Security digi upgrade (unsafe behaviors and security incidents detection)","o":"NSM","c":"KIS/Salomatin","k":"% completion","cas":false,"mof":true,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"}]},{"name":"Quality","n":17,"owners":[["VKO",8],["PYA",3],["SGU",2],["VKO / KIS",1],["EGE",1],["AMI",1],["OAS",1]],"actions":[{"m":"QMS enhancement","a":"Quality Management review","o":"VKO","c":"all","k":"AIR","cas":false,"mof":false,"m0":1,"m1":2,"pts":[1],"st":"done"},{"m":"","a":"QMS documents simplification","o":"VKO","c":"all","k":"AIR","cas":false,"mof":true,"m0":0,"m1":6,"pts":[0],"st":"planned"},{"m":"","a":"BRD for Quality & Safety ai navigator (pilot with Thesis)","o":"VKO / KIS","c":"MMA","k":"% completion","cas":false,"mof":true,"m0":0,"m1":12,"pts":[6],"st":"active"},{"m":"","a":"Audits (external and internal)","o":"VKO","c":"PYA/SGU/OAS/AMI","k":"AIR","cas":false,"mof":false,"m0":0,"m1":10,"pts":[0,6,9],"st":"active"},{"m":"Process Control","a":"Process Control fundamentals development","o":"VKO","c":"PYA","k":"SQI/QI/CC","cas":false,"mof":true,"m0":1,"m1":5,"pts":[1,3,4],"st":"done"},{"m":"","a":"Risk and control (control systems mapping and prioritization)","o":"VKO","c":"PYA","k":"SQI/QI/CC","cas":false,"mof":true,"m0":1,"m1":5,"pts":[1,3,4],"st":"done"},{"m":"","a":"Process control concept vision creation\n(linked to DIGI CL, PDM, MQM, VQI, PCS, CPK)","o":"PYA","c":"VKO/SGU","k":"SQI/QI/CC","cas":false,"mof":true,"m0":0,"m1":4,"pts":[0],"st":"active"},{"m":"","a":"Automative process control projects: KOHL Aroma control, WLS, Production Scanning, DiGi CL, Smart Cameras NTRM","o":"PYA","c":"AMI/VKO","k":"SQI/QI/CC","cas":false,"mof":true,"m0":0,"m1":12,"pts":[0],"st":"active"},{"m":"","a":"Control Room Primary SFP","o":"PYA","c":"","k":"SQI/QI/CC","cas":false,"mof":true,"m0":0,"m1":3,"pts":[0,2],"st":"done"},{"m":"","a":"CpK implementation (filter physical/cig. parameters)","o":"VKO","c":"MMA","k":"SQI/QI/CC","cas":false,"mof":false,"m0":3,"m1":9,"pts":[3,6,8],"st":"active"},{"m":"","a":"Tobacco Processing Quality Excellence (incl CpK implementation in Pri CC)","o":"VKO","c":"PYA/SGU/OAS/AMI","k":"SQI/QI/CC/Cost","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"Change & Project Management","a":"Revisit scope, align methodology define approach (workshop/action planning)","o":"EGE","c":"VKO/KIS/OAS/AMI/SGU/PYA","k":"SQI/QI/CC","cas":false,"mof":false,"m0":0,"m1":9,"pts":[0,3,6,8],"st":"active"},{"m":"","a":"Revisit Product Process change management","o":"VKO","c":"OAS/EGE","k":"SQI/QI/CC","cas":false,"mof":false,"m0":3,"m1":7,"pts":[3,6],"st":"active"},{"m":"","a":"Project management mastering","o":"AMI","c":"SG/OA/KIS","k":"OTIF, VSU","cas":true,"mof":true,"m0":0,"m1":6,"pts":[0,1],"st":"active"},{"m":"","a":"Project execution platform (EVA) - 1-st half of the year – digi, 2-nd half – Capex.","o":"SGU","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,1,2],"st":"active"},{"m":"","a":"CRaRM - scope for pilot finalization and deployment","o":"SGU","c":"OAS, VKO, PYA, AMI, KIS","k":"","cas":false,"mof":true,"m0":0,"m1":10,"pts":[0,1,2],"st":"active"},{"m":"","a":"Tobacco inspection zone arrangement (lighting)","o":"OAS","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":8,"pts":[0,3,6,7],"st":"active"}]},{"name":"DIGI & IT","n":3,"owners":[["SG/MM",1],["SG",1],["EGE",1]],"actions":[{"m":"Digitalization of working Processes","a":"TOP projects: PLM, SFP Kitchen, STELLAR, Data Harmonization, MDM, Data Catalog, SFP rejects on-line control, Power BI governance & delivery, Reporting)","o":"SG/MM","c":"KIS/OAS/AMI/VKO/PYA","k":"OTIF, VSU","cas":true,"mof":true,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"Business Analysis and Process Catalog Development​","o":"SG","c":"","k":"","cas":true,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"Newtone 2.0","a":"Automation of reporting tobacco and FG storage","o":"EGE","c":"IT / SCh","k":"OTIF","cas":false,"mof":false,"m0":7,"m1":12,"pts":[7,8],"st":"active"}]},{"name":"Delivery","n":28,"owners":[["PY",14],["OAS",11],["AMI",2],["EGE",1]],"actions":[{"m":"Projects","a":"Recon","o":"PY","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":5,"pts":[0,3,4],"st":"active"},{"m":"","a":"LTK capacity extension","o":"PY","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":3,"pts":[0,2],"st":"done"},{"m":"","a":"LU34 replacement","o":"PY","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":15,"pts":[0,3,6,9,12],"st":"active"},{"m":"","a":"DIET furnace replacement","o":"PY","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":21,"pts":[0,3,6,9,12,15,18],"st":"active"},{"m":"","a":"SFP kitchen","o":"PY","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":18,"pts":[0,3,6,9,12,15],"st":"active"},{"m":"","a":"Readiness to SFP capacity extension:\n- Boost boiler house\n- Bolt (CL capacity increase by 15%)\n- Equipment relocation (Center Cell, LU408)\n- 9-th LU\n- 3-d CL line\n- Induction vs. Blade","o":"PY","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":7,"pts":[0,3,6],"st":"active"},{"m":"","a":"Readiness to NTD portfolio extension (5+ feeder)","o":"PY","c":"AMI","k":"","cas":false,"mof":false,"m0":0,"m1":7,"pts":[0,3,6],"st":"active"},{"m":"","a":"Atlas (Phase 1, 2 & 3)","o":"AMI","c":"KIS","k":"","cas":true,"mof":false,"m0":0,"m1":30,"pts":[0,3,6,9,12,15,18,21],"st":"active"},{"m":"","a":"Ex Leaf WH capacity extension","o":"AMI","c":"NSM","k":"","cas":false,"mof":false,"m0":0,"m1":18,"pts":[0,3,6,9,12,15],"st":"active"},{"m":"","a":"ICDC (mini Primary and mini Secondary for prototyping)","o":"OAS","c":"VKO, PYA, KIS, AMI","k":"","cas":true,"mof":true,"m0":0,"m1":21,"pts":[0,1],"st":"active"},{"m":"Phase 2 OPEN+ Deployment","a":"Phase 2 Exit Criteria achievement in CC (AM Step 1-4 deployment at MS, Mega Cells support, simplification project, champions and EO - process fortification) + DB development","o":"PY","c":"all","k":"SQDCM","cas":true,"mof":true,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"HERCA – new approach development and pilot","o":"PY","c":"KIS/SG","k":"SQDCM","cas":true,"mof":true,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"UPDT Loss Elimination","a":"CC: LGA Hopper stops HSM, LGA Rod breaks MSM","o":"PY","c":"SG","k":"PR, MTBF","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"done"},{"m":"","a":"SFP: LGA ITM combiners","o":"PY","c":"SG","k":"PR, MTBF","cas":false,"mof":false,"m0":0,"m1":6,"pts":[3,4,5],"st":"active"},{"m":"","a":"SFP: OPM action plan implementation & preparation for 7LUs","o":"PY","c":"SG","k":"PR, MTBF","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"active"},{"m":"","a":"CC&SFP TQM gaps closure and multi-skilling development","o":"PY","c":"SG","k":"PR, MTBF","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"PDT Loss Elimination","a":"CC&SFP RCO next wave","o":"PY","c":"SG","k":"PR","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,1,2],"st":"active"},{"m":"Drive Product Competitiveness and product strategies","a":"Competitive assessment studies in CC","o":"OAS","c":"VKO","k":"OTIF","cas":false,"mof":false,"m0":0,"m1":33,"pts":[0,3,9,12,18,24,30],"st":"active"},{"m":"","a":"CC New Blends development and Introduction.\nCC Blends Upgrade - ET Select, ET/IS reduction","o":"OAS","c":"VKO, PYA, CC marketing","k":"OTIF, VSU","cas":false,"mof":false,"m0":0,"m1":3,"pts":[0,2],"st":"done"},{"m":"","a":"Raw Leaf  export via trader","o":"OAS","c":"SC","k":"OTIF, VSU","cas":false,"mof":false,"m0":0,"m1":36,"pts":[5],"st":"active"},{"m":"Drive Product Innovation Pipeline - CC&SFP","a":"NTD Flavors (Aroma & Capsules) Pipeline CC extension. \nFilter opportunities","o":"OAS","c":"VKO, PYA, AMI, DIM, CC marketing","k":"OTIF, VSU","cas":false,"mof":false,"m0":0,"m1":36,"pts":[0,9,12,15,18,21,24,27],"st":"active"},{"m":"","a":"Stick construction opportunities (Cleaning)","o":"OAS","c":"VKO, PYA,AMI Procurement, SFP marketing","k":"OTIF, VSU","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"NTD Flavors Pipeline SFP creation","o":"OAS","c":"VKO, PYA, SFP marketing","k":"OTIF, VSU","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"R&D technical capabilities extension (ICDC, prototyping for SFP)","a":"Enhance R&D technical capabilities in CC and SFP - ICDC Phase 2 & 3, prototyping for SFP","o":"OAS","c":"VKO, PYA, KIS, AMI","k":"OTIF","cas":false,"mof":false,"m0":0,"m1":21,"pts":[0,1,2],"st":"active"},{"m":"Establish and contribute to cross-functional Product Management – CC/SFP","a":"Establish cross-functional product management platform","o":"OAS","c":"VKO, PYA, OAS","k":"OTIF","cas":false,"mof":false,"m0":0,"m1":8,"pts":[0,3,6,7],"st":"active"},{"m":"Complete BCP in critical categories","a":"BCP AC and capsules - timely development and qualification,  including local  kitchen production start","o":"OAS","c":"VKO, PYA, KIS, AMI","k":"OTIF, VSU","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,6,11],"st":"active"},{"m":"","a":"Alternative device development (Project CHIL) as per project plan","o":"OAS","c":"AMI","k":"OTIF","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"Management of Licensing","a":"Develop process flow & RACI to ensure full clarity, awareness and proper management of PM Licensing and OPS projects driven by legal requirements","o":"EGE","c":"AMI, PYA, SC team, Legal, EA","k":"OTIF","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"active"}]},{"name":"Cost","n":13,"owners":[["SG",6],["PY",5],["AS",2]],"actions":[{"m":"Spare parts Inventory & Consumption Management","a":"Monhly Purchase Monitoring & Obsolete Materials analysis & LOGD vs Consumption check","o":"AS","c":"PY","k":"SP Inventory, LOGD, RM","cas":false,"mof":false,"m0":0,"m1":36,"pts":[0,3,6,9,12,15,18,21],"st":"active"},{"m":"","a":"PDM & PM Lab roll out","o":"PY","c":"","k":"R&M cost","cas":false,"mof":true,"m0":0,"m1":36,"pts":[0,3,6,9,12,15,18,21],"st":"active"},{"m":"","a":"Establish & follow Cost Control process for SP ordering & localization","o":"PY","c":"AM, AS","k":"R&M cost","cas":true,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"active"},{"m":"","a":"Establish accurate demand planning for SPs categories as input to TP","o":"PY","c":"TP proc","k":"R&M cost","cas":false,"mof":false,"m0":0,"m1":3,"pts":[0,2],"st":"done"},{"m":"","a":"Maintenance Cost Management integration in Production Cell","o":"PY","c":"","k":"R&M cost","cas":true,"mof":false,"m0":0,"m1":3,"pts":[0,2],"st":"done"},{"m":"","a":"SP Productivity process reapplication from SFP to CC","o":"PY","c":"AS","k":"R&M cost","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"active"},{"m":"","a":"Design and deploy new Cost Deployment model for Izhora Productivity Office","o":"SG","c":"AS","k":"$ mio","cas":true,"mof":false,"m0":0,"m1":36,"pts":[0,3,6,9,12,15,18,21],"st":"active"},{"m":"","a":"89* Materials optimization","o":"AS","c":"SG / PY","k":"$ mio","cas":true,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"LE Pillar revamp (Yield, Wastes)","o":"SG","c":"PY / AS","k":"$ mio","cas":true,"mof":false,"m0":0,"m1":9,"pts":[6,7,8],"st":"active"},{"m":"","a":"OVT online tracker enhancement (analysis by technology)","o":"SG","c":"PY / AS","k":"$ mio","cas":true,"mof":false,"m0":0,"m1":9,"pts":[5,6,7,8],"st":"active"},{"m":"DIM Waste/Tobacco Waste elimination","a":"Dry Yield: improvement via Sec Dust phenomena & Sec. Waste from floor & STRS system handover to Sec production investigation","o":"SG","c":"PY / VKO / ASH","k":"$ mio","cas":true,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"DIM Waste CC: AT Capability line building & overweight reduction","o":"SG","c":"PY / VKO / ASH","k":"$ mio","cas":true,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"SFP: HAT moisture impact elimination in BOM & SFP Packs repacking & PLA Film thickness reduction with MQA​/Proc","o":"SG","c":"PY / VKO / ASH","k":"$ mio","cas":true,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"}]},{"name":"Morale","n":13,"owners":[["SKU",5],["MKH",3],["PY",3],["MKH, OA",1],["?",1]],"actions":[{"m":"","a":"Employer of Choice - Izhora admin building renovation to create attractive place to work (Wellbeing & Engagement)","o":"MKH","c":"AMI/KIS/SKU","k":"","cas":false,"mof":false,"m0":0,"m1":18,"pts":[0,3,6,9,12,15],"st":"active"},{"m":"","a":"Ensure Open and Transparent dialogue via Employee Listening Ecosystem (Твой Голос, Pulse, Team Effectiveness) to sustain engagement","o":"SKU","c":"SLT","k":"","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"Ensure knowledge transfer Renaissance 3.0","o":"SKU","c":"SLT","k":"","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"Establish sustainable pipeline of young talents - 2026 YT Program Deployment","o":"SKU","c":"SLT","k":"","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"ORG Eff: LPPMD","o":"MKH, OA","c":"SK","k":"","cas":false,"mof":false,"m0":0,"m1":7,"pts":[0],"st":"active"},{"m":"","a":"Technical Services Org Eff - Talent Management","o":"PY","c":"SK","k":"","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"done"},{"m":"","a":"Technical Training Centre Org Eff -> Izhora University design & deployment","o":"PY","c":"SK","k":"","cas":false,"mof":false,"m0":0,"m1":9,"pts":[0,3,6,8],"st":"active"},{"m":"","a":"Org Eff: Mega Cells & Cells SFP & CC assessment & change management","o":"PY","c":"SK","k":"","cas":false,"mof":false,"m0":5,"m1":9,"pts":[5,6,8],"st":"active"},{"m":"","a":"MOF Governance","o":"MKH","c":"SLT","k":"","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"active"},{"m":"","a":"Ecology governance validation & deployment","o":"SKU","c":"MKH, KIS, NSM, EA","k":"","cas":false,"mof":false,"m0":0,"m1":6,"pts":[0,3,5],"st":"done"},{"m":"","a":"Design Organisation to get prepared for MOF (Mofera)","o":"MKH","c":"SLT","k":"","cas":false,"mof":false,"m0":1,"m1":6,"pts":[1,3,5],"st":"done"},{"m":"","a":"Izhora University - CHAPTER I (holistic approach for Education & Development)","o":"SKU","c":"SLT","k":"","cas":false,"mof":false,"m0":0,"m1":12,"pts":[0,3,6,9,11],"st":"active"},{"m":"","a":"Drive organizational development based on Capability model & PMI DNA - Functional competency model development & deployment Production, Quality&LPPMD","o":"?","c":"","k":"","cas":false,"mof":false,"m0":0,"m1":10,"pts":[0,3,6,9],"st":"active"}]}],"total":85};
+const HUE=["#2ec4b6","#ff6b4a","#7ec8e3","#5eead4","#e8b84a","#a3e635","#f2a07b"];
+const SHORT={"Safety & Sustainability":"Safety","Security & Market Safety":"Security","Quality":"Quality","DIGI & IT":"DIGI","Delivery":"Delivery","Cost":"Cost","Morale":"Morale"};
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+const cv=document.getElementById("cv"), ctx=cv.getContext("2d");
+let W=0,H=0,dpr=1;
+function resize(){
+  dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+"px"; cv.style.height=H+"px";
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener("resize",resize); resize();
+
+/* --- galaxy scenery --- */
+const stars=Array.from({length:520},()=>({
+  x:Math.random(), y:Math.random(), r:Math.random()*1.7+.12,
+  a:.18+Math.random()*.78, layer:Math.random()<.35?0:Math.random()<.7?1:2,
+  tw:Math.random()*6, drift:(.008+Math.random()*.05)*(Math.random()<.5?-1:1)
+}));
+const dust=Array.from({length:180},()=>({
+  u:.5+Math.random()*7.4, arm:Math.random()<.5?0:1,
+  off:(Math.random()-.5)*22, size:1+Math.random()*2.8, a:.15+Math.random()*.45
+}));
+const clusters=Array.from({length:14},()=>({
+  u:1+Math.random()*6.5, arm:Math.random()<.5?0:1,
+  n:8+Math.floor(Math.random()*14), spread:10+Math.random()*18
+}));
+
+const N=DATA.sections.length;
+const planets=DATA.sections.map((sec,i)=>{
+  const t=1.15+i*0.88;
+  return {
+    si:i, sec, color:HUE[i%HUE.length], t,
+    size:18+Math.min(22,sec.n*.55), glow:0,
+    spin:Math.random()*Math.PI*2, spinSpeed:.35+i*.06,
+    bob:Math.random()*Math.PI*2
+  };
+});
+
+let focus=-1, hover=-1, mouse={x:0,y:0}, rot=0, par={x:0,y:0,tx:0,ty:0};
+let mode="galaxy"; // galaxy | flight
+const galaxyUi=document.getElementById("galaxyUi");
+const flight=document.getElementById("flight");
+
+function spiralXY(t, rotOff=0){
+  const cx=W*.5, cy=H*.52;
+  const r=30+t*40;
+  const a=t*1.12+rot+rotOff;
+  return {x:cx+Math.cos(a)*r*1.18, y:cy+Math.sin(a)*r*.7};
+}
+function pick(mx,my){
+  if(mode!=="galaxy") return -1;
+  for(let i=planets.length-1;i>=0;i--){
+    const p=planets[i]; if(!p._pos) continue;
+    const r=p.size+8;
+    const dx=mx-p._pos.x, dy=my-p._pos.y;
+    if(dx*dx+dy*dy<=r*r) return i;
+  }
+  return -1;
+}
+cv.addEventListener("mousemove",e=>{
+  mouse.x=e.clientX; mouse.y=e.clientY;
+  par.tx=(e.clientX/W-.5)*2; par.ty=(e.clientY/H-.5)*2;
+});
+cv.addEventListener("click",e=>{
+  const h=pick(e.clientX,e.clientY);
+  if(h>=0) enter(h);
+});
+
+function syncScroll(){
+  const g=document.getElementById("ganttScroll");
+  const a=document.getElementById("actionRows").parentElement;
+  const k=document.getElementById("kpiRows").parentElement;
+  let lock=false;
+  function bind(src, others){
+    src.addEventListener("scroll",()=>{
+      if(lock) return; lock=true;
+      others.forEach(o=>o.scrollTop=src.scrollTop);
+      lock=false;
+    },{passive:true});
+  }
+  bind(g,[a,k]); bind(a,[g,k]); bind(k,[a,g]);
+}
+let scrollBound=false;
+
+function enter(si){
+  focus=si;
+  const sec=DATA.sections[si];
+  mode="flight";
+  galaxyUi.classList.add("dim");
+  flight.classList.add("open");
+  flight.setAttribute("aria-hidden","false");
+  document.getElementById("mode").textContent=(SHORT[sec.name]||sec.name)+" · полётный план";
+  document.getElementById("ftitle").textContent=sec.name;
+  document.getElementById("fmeta").textContent=
+    `${sec.n} пунктов · owners: ${sec.owners.map(([o,n])=>o+" ×"+n).join(", ")} · лист 26–27`;
+
+  const actions=document.getElementById("actionRows");
+  const gantt=document.getElementById("ganttRows");
+  const kpis=document.getElementById("kpiRows");
+
+  // "now" line ~ March 2026 for demo freshness relative to plan start; compute from Date if in range
+  const now=new Date();
+  let nowMonth=(now.getFullYear()-2026)*12+now.getMonth();
+  if(nowMonth<0) nowMonth=2; if(nowMonth>35) nowMonth=35;
+
+  actions.innerHTML=sec.actions.map((a,i)=>{
+    const flags=`${a.cas?'<span class="flag">C</span>':''}${a.mof?'<span class="flag m">M</span>':''}`;
+    return `<div class="row" data-i="${i}">
+      <div class="a-top"><span class="st-dot ${esc(a.st)}"></span><span class="owner">${esc(a.o)}</span>${flags}</div>
+      <div class="a-title">${esc(a.a)}</div>
+      ${a.m?`<div class="a-mile">${esc(a.m)}</div>`:''}
+    </div>`;
+  }).join("");
+
+  gantt.innerHTML=sec.actions.map((a,i)=>{
+    const left=(a.m0/36)*100;
+    const width=Math.max(1.2, ((a.m1-a.m0)/36)*100);
+    const pts=(a.pts||[]).map((p,pi)=>
+      `<span class="ms ${pi===0?'pulse':''}" style="left:${(p/36)*100}%" title="веха"></span>`
+    ).join("");
+    return `<div class="gantt-row" data-i="${i}">
+      <div class="year-band b1"></div><div class="year-band b2"></div>
+      <div class="bar ${esc(a.st)}" style="left:${left}%;width:${width}%"></div>
+      ${pts}
+    </div>`;
+  }).join("") + `<div class="now-line" style="left:${(nowMonth/36)*100}%;height:${sec.actions.length*64}px"></div>`;
+
+  kpis.innerHTML=sec.actions.map((a,i)=>
+    `<div class="row" data-i="${i}">${a.k?`<div class="kpi-val">${esc(a.k)}</div>`:`<div class="kpi-empty">—</div>`}</div>`
+  ).join("");
+
+  // row hover sync
+  [[actions,gantt,kpis],[gantt,actions,kpis],[kpis,actions,gantt]].forEach(([src,b,c])=>{
+    src.querySelectorAll("[data-i]").forEach(el=>{
+      el.addEventListener("mouseenter",()=>{
+        const i=el.getAttribute("data-i");
+        [actions,gantt,kpis].forEach(col=>col.querySelectorAll("[data-i]").forEach(r=>r.classList.toggle("hi", r.getAttribute("data-i")===i)));
+      });
+      el.addEventListener("mouseleave",()=>{
+        [actions,gantt,kpis].forEach(col=>col.querySelectorAll(".hi").forEach(r=>r.classList.remove("hi")));
+      });
+    });
+  });
+
+  if(!scrollBound){ syncScroll(); scrollBound=true; }
+  document.getElementById("ganttScroll").scrollTop=0;
+  actions.parentElement.scrollTop=0;
+  kpis.parentElement.scrollTop=0;
+}
+
+function exit(){
+  focus=-1; mode="galaxy";
+  galaxyUi.classList.remove("dim");
+  flight.classList.remove("open");
+  flight.setAttribute("aria-hidden","true");
+  document.getElementById("mode").textContent="спираль · 7 разделов · 85 пунктов";
+}
+document.getElementById("back").onclick=exit;
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ e.preventDefault(); exit(); }
+  else if(e.key==="ArrowRight"||e.key==="ArrowDown"){
+    e.preventDefault(); enter(focus<0?0:(focus+1)%N);
+  } else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){
+    e.preventDefault(); enter(focus<0?N-1:(focus-1+N)%N);
+  }
+});
+
+let t0=performance.now();
+function frame(now){
+  const t=(now-t0)/1000;
+  rot = t * (mode==="galaxy" ? 0.095 : 0.03);
+  par.x+=(par.tx-par.x)*0.045; par.y+=(par.ty-par.y)*0.045;
+  ctx.clearRect(0,0,W,H);
+
+  // deep void + nebulae
+  const bg=ctx.createRadialGradient(W*.5,H*.5,40,W*.5,H*.55,Math.max(W,H)*.7);
+  bg.addColorStop(0,"#0a1420"); bg.addColorStop(1,"#03060c");
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  [[.42,.48,320,"rgba(46,196,182,.17)"],[.6,.38,260,"rgba(232,184,74,.13)"],[.32,.62,280,"rgba(126,200,227,.11)"],[.72,.7,200,"rgba(255,107,74,.08)"]].forEach(([nx,ny,r,col],i)=>{
+    const x=nx*W+Math.sin(t*.18+i)*22, y=ny*H+Math.cos(t*.14+i)*16;
+    const ng=ctx.createRadialGradient(x,y,10,x,y,r);
+    ng.addColorStop(0,col); ng.addColorStop(1,"transparent");
+    ctx.fillStyle=ng; ctx.fillRect(0,0,W,H);
+  });
+
+  // stars
+  stars.forEach(s=>{
+    s.x=(s.x+s.drift*0.00014+1)%1;
+    const depth=s.layer===0?8:s.layer===1?18:32;
+    const tw=.35+.65*Math.sin(t*(.8+s.tw*.25)+s.x*14);
+    ctx.globalAlpha=s.a*tw*(mode==="galaxy"?1:.35);
+    ctx.fillStyle="#eef4f8";
+    ctx.beginPath();
+    ctx.arc(s.x*W-par.x*depth, s.y*H-par.y*depth*.65, s.r*(.75+.35*tw),0,Math.PI*2);
+    ctx.fill();
+  });
+  ctx.globalAlpha=1;
+
+  const cx=W*.5, cy=H*.52;
+
+  // spiral arms — layered glow
+  for(let arm=0; arm<2; arm++){
+    // outer soft glow
+    ctx.beginPath();
+    for(let u=0.35; u<8.4; u+=0.04){
+      const r=26+u*38 + Math.sin(u*2.1+t*.4+arm)*6;
+      const a=u*1.12+rot+arm*Math.PI;
+      const x=cx+Math.cos(a)*r*1.18;
+      const y=cy+Math.sin(a)*r*.7;
+      if(u<.4) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=arm? "rgba(232,184,74,.1)":"rgba(46,196,182,.12)";
+    ctx.lineWidth=arm?48:58; ctx.lineCap="round"; ctx.stroke();
+
+    // main arm
+    ctx.beginPath();
+    for(let u=0.35; u<8.4; u+=0.04){
+      const r=26+u*38;
+      const a=u*1.12+rot+arm*Math.PI;
+      const x=cx+Math.cos(a)*r*1.18;
+      const y=cy+Math.sin(a)*r*.7;
+      if(u<.4) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=arm? "rgba(232,184,74,.38)":"rgba(46,196,182,.45)";
+    ctx.lineWidth=arm?16:22; ctx.stroke();
+
+    // bright core ribbon
+    ctx.beginPath();
+    for(let u=0.5; u<7.8; u+=0.05){
+      const r=26+u*38;
+      const a=u*1.12+rot+arm*Math.PI;
+      const x=cx+Math.cos(a)*r*1.18;
+      const y=cy+Math.sin(a)*r*.7;
+      if(u<.55) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=arm? "rgba(255,220,140,.22)":"rgba(180,255,240,.25)";
+    ctx.lineWidth=4; ctx.stroke();
+  }
+
+  // dust on arms
+  dust.forEach(d=>{
+    const r=26+d.u*38 + d.off*.3;
+    const a=d.u*1.12+rot+d.arm*Math.PI;
+    const x=cx+Math.cos(a)*r*1.18 + Math.cos(t*.7+d.u)*d.off*.15;
+    const y=cy+Math.sin(a)*r*.7 + Math.sin(t*.5+d.u)*d.off*.12;
+    ctx.globalAlpha=d.a*(mode==="galaxy"?1:.4);
+    ctx.fillStyle=d.arm?"rgba(232,184,74,.9)":"rgba(126,200,227,.95)";
+    ctx.beginPath(); ctx.arc(x,y,d.size,0,Math.PI*2); ctx.fill();
+  });
+  ctx.globalAlpha=1;
+
+  // star clusters along arms
+  clusters.forEach((cl,ci)=>{
+    const r=26+cl.u*38;
+    const a=cl.u*1.12+rot+cl.arm*Math.PI;
+    const bx=cx+Math.cos(a)*r*1.18, by=cy+Math.sin(a)*r*.7;
+    for(let k=0;k<cl.n;k++){
+      const ang=k*2.4+t*.2+ci;
+      const rr=(k%5)*.35*cl.spread;
+      ctx.globalAlpha=.25+((k%3)*.15);
+      ctx.fillStyle="#fff";
+      ctx.beginPath(); ctx.arc(bx+Math.cos(ang)*rr, by+Math.sin(ang)*rr*.7, .8+(k%3)*.4,0,Math.PI*2); ctx.fill();
+    }
+  });
+  ctx.globalAlpha=1;
+
+  // core bulge + pulse
+  const pulse=1+Math.sin(t*1.4)*.06;
+  const cg=ctx.createRadialGradient(cx,cy,2,cx,cy,78*pulse);
+  cg.addColorStop(0,"#fff"); cg.addColorStop(.18,"#ffe6a0"); cg.addColorStop(.45,"#e8b84a"); cg.addColorStop(1,"transparent");
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.arc(cx,cy,78*pulse,0,Math.PI*2); ctx.fill();
+  // accretion ring
+  ctx.strokeStyle=`rgba(255,220,140,${.25+.15*Math.sin(t*2)})`;
+  ctx.lineWidth=2;
+  ctx.beginPath(); ctx.ellipse(cx,cy,34+Math.sin(t)*2,14,t*.3,0,Math.PI*2); ctx.stroke();
+  ctx.fillStyle="rgba(3,6,12,.82)"; ctx.beginPath(); ctx.arc(cx,cy,16,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="#eef4f8"; ctx.font="800 11px Oxanium"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillText("MNF",cx,cy);
+
+  if(mode==="galaxy"){
+    hover=pick(mouse.x,mouse.y);
+    cv.style.cursor=hover>=0?"pointer":"default";
+  } else {
+    hover=-1; cv.style.cursor="default";
+  }
+
+  planets.forEach((p,i)=>{
+    p.spin+=p.spinSpeed*0.04;
+    const pos=spiralXY(p.t);
+    pos.x += -par.x*7 + Math.cos(t*.9+p.bob)*3;
+    pos.y += -par.y*5 + Math.sin(t*1.1+p.bob)*4;
+    p._pos=pos;
+    const focused=focus===i && mode==="flight";
+    const hovered=hover===i;
+    p.glow+=((focused||hovered?1:0)-p.glow)*.14;
+    const sz=p.size*(focused?1.4:hovered?1.16:1)*(mode==="galaxy"?1:.55);
+
+    // orbital trail hint
+    if(mode==="galaxy"){
+      ctx.strokeStyle=p.color+"22";
+      ctx.lineWidth=1;
+      ctx.beginPath(); ctx.ellipse(pos.x,pos.y,sz+10,sz*.45,p.spin*.2,0,Math.PI*2); ctx.stroke();
+    }
+
+    if(p.glow>.02){
+      const gg=ctx.createRadialGradient(pos.x,pos.y,sz*.15,pos.x,pos.y,sz*2.8);
+      gg.addColorStop(0,p.color+"99"); gg.addColorStop(1,"transparent");
+      ctx.globalAlpha=p.glow; ctx.fillStyle=gg;
+      ctx.beginPath(); ctx.arc(pos.x,pos.y,sz*2.8,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha=1;
+    }
+
+    // moons when hovered
+    if(hovered||focused){
+      const moonN=Math.min(8, p.sec.n);
+      for(let m=0;m<moonN;m++){
+        const ma=p.spin+m*(Math.PI*2/moonN);
+        const mr=sz+12+(m%3)*6;
+        ctx.fillStyle="rgba(238,244,248,.85)";
+        ctx.beginPath(); ctx.arc(pos.x+Math.cos(ma)*mr, pos.y+Math.sin(ma)*mr*.85, 2+(m%2),0,Math.PI*2); ctx.fill();
+      }
+    }
+
+    const hx=Math.cos(p.spin)*sz*.35, hy=Math.sin(p.spin)*.28*sz;
+    const pg=ctx.createRadialGradient(pos.x-hx,pos.y-hy,sz*.05,pos.x,pos.y,sz);
+    pg.addColorStop(0,"#fff"); pg.addColorStop(.35,p.color); pg.addColorStop(1,"#071018");
+    ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(pos.x,pos.y,sz,0,Math.PI*2); ctx.fill();
+
+    // atmosphere rim
+    ctx.strokeStyle="rgba(255,255,255,.3)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(pos.x,pos.y,sz,0,Math.PI*2); ctx.stroke();
+
+    // band
+    ctx.save(); ctx.beginPath(); ctx.arc(pos.x,pos.y,sz,0,Math.PI*2); ctx.clip();
+    ctx.strokeStyle="rgba(255,255,255,.18)"; ctx.lineWidth=sz*.28;
+    ctx.beginPath(); ctx.arc(pos.x,pos.y,sz*.75,p.spin,p.spin+1.2); ctx.stroke();
+    ctx.restore();
+
+    if(mode==="galaxy"){
+      ctx.fillStyle="#eef4f8"; ctx.font="700 12px Oxanium"; ctx.textAlign="center";
+      ctx.fillText(SHORT[p.sec.name]||p.sec.name, pos.x, pos.y+sz+15);
+      ctx.fillStyle="rgba(138,155,171,.95)"; ctx.font="600 10px Sora";
+      ctx.fillText(String(p.sec.n), pos.x, pos.y+sz+28);
+    }
+  });
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

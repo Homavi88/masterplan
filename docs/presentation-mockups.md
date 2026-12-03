@@ -23,7 +23,19 @@ Self-contained HTML-концепты для презентации по лист
 
 ---
 
-## Интерактив · планета = раздел (I / J)
+## Новое · планета + полётный план (L)
+
+### L — Планетарный полётный план
+
+**Файл:** [mockups/concept-l-planet-flight.html](mockups/concept-l-planet-flight.html)
+
+**Идея:** Oxanium + Sora. Главная — спиральная галактика (рукава, пыль, скопления, glow) с **планетами = разделы**. Клик → полётный план раздела: слева пункты, в центре Gantt 2026–2028 (бары + вехи по Excel), справа KPI. Статусы done/active/planned по заливкам листа. Назад — к галактике.
+
+**Управление:** клик · Esc · ← →.
+
+---
+
+## Интерактив · планета = раздел (I / J / K)
 
 Новая модель навигации: на обзоре **планета = раздел (KPI cluster)**; клик открывает раздел — пункты как луны / список с owners и timeline. Анимация планет — главный акцент.
 
@@ -106,12 +118,14 @@ Self-contained HTML-концепты для презентации по лист
 ## Рекомендация
 
 **D** — зафиксированный фаворит-атлас.  
-**I / J / K** — интерактив «планета = раздел» в полной галактической сцене (рекомендуем показать вместе с D).  
+**L** — планеты на спирали + flight-plan Gantt внутри раздела (новый референсный макет).  
+**I / J / K** — интерактив «планета = раздел» в полной галактической сцене.  
 F / G / H / E — запасные космические. A/B/C — некосмический тон.
 
 ## Скриншоты (титульный слайд)
 
 - D: [mockups/media/concept-d-galaxy-atlas.png](mockups/media/concept-d-galaxy-atlas.png)
+- L: [mockups/media/concept-l-planet-flight.png](mockups/media/concept-l-planet-flight.png) · detail: [mockups/media/concept-l-planet-flight-detail.png](mockups/media/concept-l-planet-flight-detail.png)
 - I: [mockups/media/concept-i-planetarium.png](mockups/media/concept-i-planetarium.png)
 - J: [mockups/media/concept-j-living-galaxy.png](mockups/media/concept-j-living-galaxy.png)
 - K: [mockups/media/concept-k-milky-arm.png](mockups/media/concept-k-milky-arm.png)

@@ -25,6 +25,7 @@
     --i: #f0b35a;
     --j: #5eead4;
     --k: #e8b84a;
+    --l: #2ec4b6;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -164,6 +165,36 @@
   .thumb.j.has-shot { background: #040912 url("media/concept-j-living-galaxy.png") center top / cover no-repeat; }
   .thumb.i.has-shot::after, .thumb.j.has-shot::after { display: none; }
 
+  .thumb.k {
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(232,184,74,.4), transparent 42%),
+      radial-gradient(circle at 30% 40%, rgba(61,207,182,.3), transparent 45%),
+      linear-gradient(160deg, #05070e, #0a1018);
+  }
+  .thumb.k::after {
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.85rem; color: #e8f0f4; letter-spacing: 0.04em;
+    content: "Млечный рукав";
+  }
+  .thumb.k.has-shot { background: #05070e url("media/concept-k-milky-arm.png") center top / cover no-repeat; }
+  .thumb.k.has-shot::after { display: none; }
+
+  .thumb.l {
+    background:
+      radial-gradient(ellipse at 50% 48%, rgba(46,196,182,.45), transparent 42%),
+      radial-gradient(circle at 70% 30%, rgba(232,184,74,.28), transparent 40%),
+      linear-gradient(160deg, #03060c, #071018);
+  }
+  .thumb.l::after {
+    position: absolute; left: 16px; bottom: 14px;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 0.85rem; color: #e8f0f4; letter-spacing: 0.04em;
+    content: "Полётный план";
+  }
+  .thumb.l.has-shot { background: #03060c url("media/concept-l-planet-flight.png") center top / cover no-repeat; }
+  .thumb.l.has-shot::after { display: none; }
+
   .body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .tag {
     display: inline-block;
@@ -187,6 +218,7 @@
   .tag.i { background: var(--i); color: #1a1208; }
   .tag.j { background: var(--j); color: #04201c; }
   .tag.k { background: var(--k); color: #1a1208; }
+  .tag.l { background: var(--l); color: #04201c; }
   h2 {
     font-family: "Chakra Petch", sans-serif;
     font-size: 1.08rem;
@@ -215,6 +247,7 @@
   .cta.i { color: #b87420; }
   .cta.j { color: #1a9b8e; }
   .cta.k { color: #b87420; }
+  .cta.l { color: #1a9b8e; }
   footer {
     margin-top: 28px;
     color: var(--muted);
@@ -229,8 +262,21 @@
     <header>
       <div class="eyebrow">Фабрика будущего · лист Excel 26–27</div>
       <h1>Интерактив: планета = раздел</h1>
-      <p class="lead"><strong>D</strong> остаётся фаворитом. Обзор — <strong>полная галактика</strong> (туманности, пыль, созвездия, пояса); <strong>планеты = разделы</strong>; клик — вход. I / J / K ниже. Навигация: клик · Esc · ← →.</p>
+      <p class="lead"><strong>D</strong> — locked атлас. <strong>L</strong> — новая модель: планеты на спирали + полётный план (Gantt) внутри раздела. I / J / K — навигация планета=раздел. Клик · Esc · ← →.</p>
     </header>
+
+    <div class="section-label">Новое · планета + полётный план</div>
+    <div class="featured-one">
+      <a class="card feature" href="concept-l-planet-flight.html">
+        <div class="thumb l" id="thumb-l" role="img" aria-label="Превью Concept L"></div>
+        <div class="body">
+          <span class="tag l">Concept L · NEW</span>
+          <h2>Планетарный полётный план</h2>
+          <p>Спиральная галактика с планетами-разделами. Клик — flight plan: пункты · Gantt 2026–2028 · KPI. Oxanium + Sora.</p>
+          <span class="cta l">Открыть L →</span>
+        </div>
+      </a>
+    </div>
 
     <div class="section-label">Фаворит · locked</div>
     <div class="featured-one">
@@ -359,7 +405,11 @@
     [
       ["f","media/concept-f-star-chart.png"],
       ["g","media/concept-g-starlane.png"],
-      ["h","media/concept-h-nebula-swarm.png"]
+      ["h","media/concept-h-nebula-swarm.png"],
+      ["i","media/concept-i-planetarium.png"],
+      ["j","media/concept-j-living-galaxy.png"],
+      ["k","media/concept-k-milky-arm.png"],
+      ["l","media/concept-l-planet-flight.png"]
     ].forEach(([k, file]) => {
       const img = new Image();
       img.onload = () => document.getElementById("thumb-" + k)?.classList.add("has-shot");
