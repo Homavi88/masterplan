@@ -22,31 +22,54 @@ body{font-family:var(--font-b);color:var(--ink);background:var(--void)}
     radial-gradient(800px 560px at 78% 18%,rgba(240,179,90,.1),transparent 52%),
     radial-gradient(700px 500px at 12% 78%,rgba(126,200,227,.08),transparent 50%),
     linear-gradient(165deg,#02050a,#071018 55%,#04080f)}
-.nebula{position:absolute;border-radius:50%;filter:blur(42px);opacity:.7;animation:neb 16s ease-in-out infinite alternate}
+.nebula{position:absolute;border-radius:50%;filter:blur(42px);opacity:.7;animation:neb 22s ease-in-out infinite alternate; will-change:transform,opacity}
 .nebula.a{width:52vw;height:38vw;left:-10%;top:2%;background:rgba(46,196,182,.55)}
-.nebula.b{width:44vw;height:34vw;right:-8%;top:8%;background:rgba(240,179,90,.42);animation-delay:-5s}
-.nebula.c{width:56vw;height:32vw;left:18%;bottom:-12%;background:rgba(126,200,227,.38);animation-delay:-9s}
-.nebula.d{width:32vw;height:26vw;right:14%;bottom:14%;background:rgba(242,160,123,.32);animation-delay:-3s}
-@keyframes neb{from{transform:translate(0,0) scale(1);opacity:.55}to{transform:translate(22px,-18px) scale(1.08);opacity:.78}}
-.dust,.dust2{position:absolute;inset:-8%;opacity:.5;animation:drift 110s linear infinite;
+.nebula.b{width:44vw;height:34vw;right:-8%;top:8%;background:rgba(240,179,90,.42);animation-delay:-5s;animation-duration:28s}
+.nebula.c{width:56vw;height:32vw;left:18%;bottom:-12%;background:rgba(126,200,227,.38);animation-delay:-9s;animation-duration:34s}
+.nebula.d{width:32vw;height:26vw;right:14%;bottom:14%;background:rgba(242,160,123,.32);animation-delay:-3s;animation-duration:26s}
+@keyframes neb{from{transform:translate(0,0) scale(1) rotate(0deg);opacity:.55}to{transform:translate(36px,-28px) scale(1.1) rotate(4deg);opacity:.82}}
+.dust,.dust2,.dust3{position:absolute;inset:-12%;opacity:.55; will-change:transform;
+  --px:0px; --py:0px;
   background-image:
     radial-gradient(1px 1px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 18% 44%,#fff9,transparent),
     radial-gradient(1px 1px at 28% 72%,#7ec8e3aa,transparent),radial-gradient(1.4px 1.4px at 38% 22%,#fff,transparent),
     radial-gradient(1px 1px at 48% 58%,#f0b35aaa,transparent),radial-gradient(1px 1px at 58% 88%,#fff8,transparent),
     radial-gradient(1.2px 1.2px at 68% 16%,#fff,transparent),radial-gradient(1px 1px at 78% 48%,#2ec4b6aa,transparent),
     radial-gradient(1px 1px at 88% 76%,#fff9,transparent),radial-gradient(1.3px 1.3px at 94% 30%,#fff,transparent),
-    radial-gradient(1px 1px at 12% 90%,#fff7,transparent),radial-gradient(1px 1px at 42% 8%,#ff6b4a88,transparent);
-  background-size:520px 520px}
-.dust2{opacity:.22;animation-duration:160s;animation-direction:reverse;background-size:680px 680px}
-@keyframes drift{to{transform:translate(-7%,4%)}}
-.cluster{position:absolute;width:120px;height:90px;opacity:.55}
-.cluster i{position:absolute;width:2px;height:2px;border-radius:50%;background:#eef4f8;box-shadow:0 0 6px #fff}
-.constellation{position:absolute;inset:0;opacity:.28}
+    radial-gradient(1px 1px at 12% 90%,#fff7,transparent),radial-gradient(1px 1px at 42% 8%,#ff6b4a88,transparent),
+    radial-gradient(1.5px 1.5px at 55% 35%,#fff,transparent),radial-gradient(1px 1px at 72% 82%,#fff8,transparent);
+  background-size:520px 520px;
+  animation:drift 95s linear infinite;
+}
+.dust{transform:translate(var(--px), var(--py))}
+.dust2{opacity:.28;animation-duration:140s;animation-direction:reverse;background-size:680px 680px; transform:translate(calc(var(--px) * -1.2), calc(var(--py) * -1.1))}
+.dust3{opacity:.18;animation-duration:200s;background-size:900px 900px;animation-name:driftSlow; transform:translate(calc(var(--px) * .6), calc(var(--py) * .8))}
+@keyframes drift{from{background-position:0 0}to{background-position:-90px 50px}}
+@keyframes driftSlow{from{background-position:0 0}to{background-position:60px -40px}}
+.twinkle-layer{position:absolute;inset:0}
+.twinkle-layer span{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;
+  animation:twinkle var(--td,3s) ease-in-out infinite; opacity:.35}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.35)}}
+.cluster{position:absolute;width:120px;height:90px;opacity:.55;animation:clusterPulse 7s ease-in-out infinite alternate}
+.cluster i{position:absolute;width:2px;height:2px;border-radius:50%;background:#eef4f8;box-shadow:0 0 6px #fff;animation:twinkle 2.8s ease-in-out infinite}
+.cluster i:nth-child(2){animation-delay:.4s}.cluster i:nth-child(3){animation-delay:.9s}
+@keyframes clusterPulse{from{opacity:.4;transform:scale(1)}to{opacity:.75;transform:scale(1.04)}}
+.constellation{position:absolute;inset:0;opacity:.32;animation:constDrift 80s linear infinite; transform-origin:50% 50%}
 .constellation svg{width:100%;height:100%}
+@keyframes constDrift{to{transform:rotate(8deg) translate(1.5%, -1%)}}
 .belt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
-  border:1px dotted rgba(240,179,90,.18);pointer-events:none;animation:spinBelt 120s linear infinite}
+  border:1px dotted rgba(240,179,90,.22);pointer-events:none;animation:spinBelt 90s linear infinite}
 @keyframes spinBelt{to{transform:translate(-50%,-50%) rotate(360deg)}}
-.belt .rock{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(232,200,140,.7);left:50%;top:0;transform:translate(-50%,-50%);box-shadow:0 0 4px rgba(240,179,90,.5)}
+.belt .rock{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(232,200,140,.75);left:50%;top:0;transform:translate(-50%,-50%);box-shadow:0 0 4px rgba(240,179,90,.55)}
+.core{animation:corePulse 4.5s ease-in-out infinite alternate}
+@keyframes corePulse{from{box-shadow:0 0 36px rgba(240,179,90,.45),0 0 80px rgba(46,196,182,.18);filter:brightness(1)}
+to{box-shadow:0 0 56px rgba(240,179,90,.7),0 0 110px rgba(46,196,182,.28);filter:brightness(1.08)}}
+.planet .globe{position:absolute;inset:0;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 30% 28%,#fff7,var(--c) 45%,#0009 85%);
+  animation:planetSpin 14s linear infinite}
+.planet .globe::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.18) 48%,transparent 58%);
+  animation:planetSpin 9s linear infinite reverse}
+@keyframes planetSpin{to{transform:rotate(360deg)}}
 
 .stage{position:relative;z-index:2;height:100dvh; display:grid; grid-template-rows:auto 1fr auto}
 .top{padding:1.1rem clamp(1rem,4vw,2.5rem) .4rem; display:flex; justify-content:space-between; gap:1rem; align-items:flex-start; pointer-events:none}
@@ -77,7 +100,7 @@ h1 em{font-style:normal;color:var(--core)}
   width:var(--size,48px); height:var(--size,48px);
   margin:0; border:0; padding:0; cursor:pointer;
   border-radius:50%; z-index:6;
-  background:radial-gradient(circle at 30% 28%,#fff7,var(--c) 45%,#0009 85%);
+  background:transparent;
   box-shadow:0 0 22px color-mix(in srgb, var(--c) 55%, transparent);
   border:1px solid rgba(255,255,255,.28);
   transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)));
@@ -95,7 +118,7 @@ h1 em{font-style:normal;color:var(--core)}
   color:var(--ink); text-shadow:0 2px 10px #000; pointer-events:none;
 }
 .planet .count{
-  position:absolute; inset:0; display:grid; place-items:center;
+  position:absolute; inset:0; display:grid; place-items:center; z-index:2;
   font-family:var(--font-d); font-size:.72rem; font-weight:800; color:#041018;
   text-shadow:0 1px 0 rgba(255,255,255,.25);
 }
@@ -154,7 +177,7 @@ h1 em{font-style:normal;color:var(--core)}
 <body>
 <div class="cosmos" aria-hidden="true">
   <div class="nebula a"></div><div class="nebula b"></div><div class="nebula c"></div><div class="nebula d"></div>
-  <div class="dust"></div><div class="dust2"></div>
+  <div class="dust" id="dust1"></div><div class="dust2" id="dust2"></div><div class="dust3" id="dust3"></div><div class="twinkle-layer" id="twinkles"></div>
   <div class="constellation">
     <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <g stroke="rgba(126,200,227,.45)" stroke-width="1" fill="none">
@@ -182,7 +205,7 @@ h1 em{font-style:normal;color:var(--core)}
       <div class="brand">Фабрика будущего · Concept I</div>
       <h1>Планетарий <em>разделов</em></h1>
     </div>
-    <p class="hint" id="hint">Полная галактика: туманности, пыль, созвездия, пояса.<br/>Клик по планете — раздел. <kbd>Esc</kbd> · ← →</p>
+    <p class="hint" id="hint">Живое небо: дрейф туманностей, мерцание, параллакс, спин планет.<br/>Клик по планете — раздел. <kbd>Esc</kbd> · ← →</p>
   </header>
   <div class="viewport">
     <div class="galaxy" id="galaxy"></div>
@@ -248,17 +271,38 @@ DATA.sections.forEach((sec,si)=>{
   btn.style.setProperty("--c", HUE[si%HUE.length]);
   btn.style.setProperty("--r", r+"px");
   btn.style.setProperty("--a", "0deg");
-  btn.innerHTML=`<span class="count">${String(sec.n).padStart(2,"0")}</span><span class="name">${esc(SHORT[sec.name]||sec.name)}</span>`;
+  btn.innerHTML=`<span class="globe"></span><span class="count">${String(sec.n).padStart(2,"0")}</span><span class="name">${esc(SHORT[sec.name]||sec.name)}</span>`;
   btn.title=`${sec.name} · ${sec.n} пунктов — клик, чтобы войти`;
   btn.addEventListener("click",()=>enter(si));
   plane.appendChild(btn);
   planets.push({el:btn, r, base:(si/N)*Math.PI*2, speed:0.18+(N-si)*0.035, size});
 });
 
-let raf=0, t0=performance.now(), paused=false;
+// twinkle stars
+const tw=document.getElementById("twinkles");
+for(let n=0;n<70;n++){
+  const s=document.createElement("span");
+  s.style.left=(Math.random()*100)+"%"; s.style.top=(Math.random()*100)+"%";
+  s.style.setProperty("--td",(2+Math.random()*4)+"s");
+  s.style.animationDelay=(-Math.random()*4)+"s";
+  if(Math.random()>.7){s.style.width="3px";s.style.height="3px"}
+  tw.appendChild(s);
+}
+window.addEventListener("pointermove",e=>{
+  const px=(e.clientX/window.innerWidth-.5)*2;
+  const py=(e.clientY/window.innerHeight-.5)*2;
+  ["dust1","dust2","dust3"].forEach(id=>{
+    const el=document.getElementById(id); if(!el) return;
+    el.style.setProperty("--px", (px*16).toFixed(1)+"px");
+    el.style.setProperty("--py", (py*12).toFixed(1)+"px");
+  });
+});
+
+let raf=0, t0=performance.now(), paused=false, frozenT=0;
 function tick(now){
-  const t=(now-t0)/1000;
   if(!paused){
+    const t=(now-t0)/1000;
+    frozenT=t;
     planets.forEach(p=>{
       const a=p.base + t*p.speed;
       p.el.style.setProperty("--a", (a*180/Math.PI)+"deg");
@@ -275,6 +319,8 @@ const listEl=document.getElementById("list");
 
 function enter(si){
   current=si; paused=true;
+  plane.style.animationPlayState="paused";
+  document.querySelectorAll(".belt").forEach(b=>b.style.animationPlayState="paused");
   const sec=DATA.sections[si];
   const c=HUE[si%HUE.length];
   document.getElementById("dtitle").textContent=sec.name;
@@ -326,7 +372,11 @@ function hilite(pi){
   if(row) row.scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function exit(){
-  current=-1; paused=false;
+  current=-1; 
+  t0 = performance.now() - frozenT*1000;
+  paused=false;
+  plane.style.animationPlayState="running";
+  document.querySelectorAll(".belt").forEach(b=>b.style.animationPlayState="running");
   detail.classList.remove("open"); detail.setAttribute("aria-hidden","true");
   document.getElementById("status").textContent="обзор";
 }

@@ -65,14 +65,16 @@ let W=0,H=0,dpr=1;
 function resize(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener("resize",resize);resize();
 
-const stars=Array.from({length:320},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.2,a:.2+Math.random()*.7}));
+const stars=Array.from({length:420},()=>({
+  x:Math.random(),y:Math.random(),r:Math.random()*1.6+.15,a:.2+Math.random()*.75,
+  layer:Math.random()<.4?0:1, tw:Math.random()*4, drift:(.01+Math.random()*.05)*(Math.random()<.5?-1:1)
+}));
 const N=DATA.sections.length;
-// planets placed along spiral
 const planets=DATA.sections.map((sec,i)=>{
   const t=1.2+i*0.85;
-  return {si:i,sec,color:HUE[i%HUE.length],t, size:20+Math.min(20,sec.n*.5), glow:0, spin:0};
+  return {si:i,sec,color:HUE[i%HUE.length],t, size:20+Math.min(20,sec.n*.5), glow:0, spin:Math.random()*6, spinSpeed:0.4+i*0.07};
 });
-let focus=-1, hover=-1, mouse={x:0,y:0}, rot=0;
+let focus=-1, hover=-1, mouse={x:0,y:0}, rot=0, par={x:0,y:0,tx:0,ty:0};
 function spiralXY(t, rotOff=0){
   const cx=W*.5, cy=H*.52;
   const r=28+t*38;
@@ -88,7 +90,10 @@ function pick(mx,my){
   }
   return -1;
 }
-cv.addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+cv.addEventListener("mousemove",e=>{
+  mouse.x=e.clientX;mouse.y=e.clientY;
+  par.tx=(e.clientX/W-.5)*2; par.ty=(e.clientY/H-.5)*2;
+});
 cv.addEventListener("click",e=>{const h=pick(e.clientX,e.clientY); if(h>=0) enter(h)});
 function enter(si){
   focus=si; const sec=DATA.sections[si];
@@ -112,7 +117,8 @@ addEventListener("keydown",e=>{
 let t0=performance.now();
 function frame(now){
   const t=(now-t0)/1000;
-  rot=t*0.05;
+  rot=t*0.085; // clearer spiral rotation
+  par.x+=(par.tx-par.x)*0.05; par.y+=(par.ty-par.y)*0.05;
   ctx.clearRect(0,0,W,H);
   // bg nebula
   [[.45,.48,280,"rgba(61,207,182,.16)"],[.62,.4,220,"rgba(232,184,74,.12)"],[.35,.62,240,"rgba(126,200,227,.1)"]].forEach(([nx,ny,r,col],i)=>{
@@ -121,10 +127,14 @@ function frame(now){
     ctx.fillStyle=ng; ctx.fillRect(0,0,W,H);
   });
 
-  // stars
+  // stars — twinkle + parallax + drift
   stars.forEach(s=>{
-    ctx.globalAlpha=s.a*(.6+.4*Math.sin(t*.7+s.x*8));
-    ctx.fillStyle="#eef3f8"; ctx.beginPath(); ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2); ctx.fill();
+    s.x=(s.x+s.drift*0.00012+1)%1;
+    const depth=s.layer?22:10;
+    const tw=.4+.6*Math.sin(t*(1+s.tw*.3)+s.x*12);
+    ctx.globalAlpha=s.a*tw;
+    ctx.fillStyle="#eef3f8";
+    ctx.beginPath(); ctx.arc(s.x*W-par.x*depth, s.y*H-par.y*depth*.7, s.r*(.8+.3*tw),0,Math.PI*2); ctx.fill();
   });
   ctx.globalAlpha=1;
 
@@ -166,10 +176,9 @@ function frame(now){
   hover=pick(mouse.x,mouse.y); cv.style.cursor=hover>=0?"pointer":"default";
 
   planets.forEach((p,i)=>{
-    p.spin+=0.02;
+    p.spin+=p.spinSpeed*0.035;
     const pos=spiralXY(p.t); p._pos=pos;
-    // slight bob along normal
-    pos.y += Math.sin(t*1.2+i)*3;
+    pos.x += -par.x*6; pos.y += Math.sin(t*1.2+i)*4 - par.y*5;
     const focused=focus===i, hovered=hover===i;
     p.glow+=((focused||hovered?1:0)-p.glow)*.12;
     const sz=p.size*(focused?1.35:hovered?1.12:1);
@@ -178,19 +187,23 @@ function frame(now){
       gg.addColorStop(0,p.color+"88"); gg.addColorStop(1,"transparent");
       ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(pos.x,pos.y,sz*2.4,0,Math.PI*2); ctx.fill();
     }
-    // moons when focused
     if(focused){
       for(let m=0;m<8;m++){
         const ma=p.spin+m*(Math.PI*2/8);
         const mr=sz+14+(m%3)*5;
-        ctx.fillStyle="rgba(238,243,248,.8)";
-        ctx.beginPath(); ctx.arc(pos.x+Math.cos(ma)*mr, pos.y+Math.sin(ma)*mr, 2,0,Math.PI*2); ctx.fill();
+        ctx.fillStyle="rgba(238,243,248,.85)";
+        ctx.beginPath(); ctx.arc(pos.x+Math.cos(ma)*mr, pos.y+Math.sin(ma)*mr, 2.2,0,Math.PI*2); ctx.fill();
       }
     }
-    const pg=ctx.createRadialGradient(pos.x-sz*.3,pos.y-sz*.3,sz*.1,pos.x,pos.y,sz);
-    pg.addColorStop(0,"#fff8"); pg.addColorStop(.45,p.color); pg.addColorStop(1,"#0a1020");
+    const hx=Math.cos(p.spin)*sz*.3, hy=Math.sin(p.spin)*sz*.26;
+    const pg=ctx.createRadialGradient(pos.x-hx,pos.y-hy,sz*.08,pos.x,pos.y,sz);
+    pg.addColorStop(0,"#fff9"); pg.addColorStop(.42,p.color); pg.addColorStop(1,"#0a1020");
     ctx.fillStyle=pg; ctx.beginPath(); ctx.arc(pos.x,pos.y,sz,0,Math.PI*2); ctx.fill();
-    ctx.strokeStyle="rgba(255,255,255,.25)"; ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.arc(pos.x,pos.y,sz,0,Math.PI*2); ctx.clip();
+    ctx.strokeStyle="rgba(255,255,255,.16)"; ctx.lineWidth=sz*.3;
+    ctx.beginPath(); ctx.arc(pos.x,pos.y,sz*.8,p.spin,p.spin+1.1); ctx.stroke();
+    ctx.restore();
+    ctx.strokeStyle="rgba(255,255,255,.25)"; ctx.beginPath(); ctx.arc(pos.x,pos.y,sz,0,Math.PI*2); ctx.stroke();
     ctx.fillStyle="#eef3f8"; ctx.font="700 12px Syne"; ctx.textAlign="center";
     ctx.fillText(SHORT[p.sec.name]||p.sec.name, pos.x, pos.y+sz+14);
     ctx.fillStyle="rgba(139,154,171,.95)"; ctx.font="600 10px Figtree";
